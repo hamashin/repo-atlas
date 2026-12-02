@@ -15,21 +15,22 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-28 件 (最終生成: 2026-12-02 08:13 JST)
+29 件 (最終生成: 2026-12-03 08:18 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [touring-app](repos/touring-app/) 🔒 | バイクや自動車のツーリング先を、車両・時間・天候からルールベースで提案し、実経路と天気付きでGoogleマップに連携するWebアプリ。 | 2026-12-02 | 2026-12-01 v1.2: アクセス統計、広告表示、UI改善、DBスキーマ追加 |
-| [home-netmap](repos/home-netmap/) 🔒 | 自宅LANの機器構成を自動収集し、可視化されたネットワーク図と詳細な機器一覧を生成するツールです。 | 2026-12-02 | 2026-12-02 netmap の構成変更検出機能を追加 |
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のプロジェクト別メモリーを毎日自動バックアップし、秘密情報の混入を検知して安全に Git へ保存する仕組み。 | 2026-12-02 | 2026-12-02 メモリファイルを3件更新 |
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-01 | 2026-10-21 再解析ループを修正し、AWS ARNとアカウントIDのマスク機能を追加 |
+| [home-netmap](repos/home-netmap/) 🔒 | 自宅LANの機器構成を自動収集し、可視化されたネットワーク図と詳細な機器一覧を生成するツールです。 | 2026-12-03 | 2026-12-03 netmapの構成変更検出機能を追加 |
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のプロジェクト別メモリーを毎日自動バックアップし、秘密情報の混入を検知して安全に Git へ保存する仕組みを提供します。 | 2026-12-03 | 2026-12-03 メモリファイル5件を更新 |
+| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-02 | 2026-12-02 デプロイスクリプトを追加 |
+| [touring-app](repos/touring-app/) 🔒 | 出発地や天候からツーリングの行き先を提案し、実経路と天気を考慮した行程を生成するWebサービス。 | 2026-12-02 | 2026-12-02 v1.3.2 |
+| [local-llm-stack](repos/local-llm-stack/) 🔒 | ローカルLLM環境で、メタ検索とチャットUIをコンテナ化して統合運用するためのセットアップツールです。 | 2026-12-02 | 2026-12-02 launchd: start.sh を起動用アプリ経由で動かす（外付けディスク対応） |
+| [homelab-vault](repos/homelab-vault/) 🔒 | 自宅環境のパスワード管理と、AIエージェントが秘密情報を見ずに利用するための仲介基盤を提供する。 | 2026-12-02 | 2026-12-02 secret-broker: 承認ダイアログを廃止し、Slack (#secret-broker) に記録する |
+| [auto-remediator](repos/auto-remediator/) 🔒 | Prometheusアラートを契機にローカルLLMで障害を自動調査し、Slack承認を経て復旧する仕組み。 | 2026-12-02 | 2026-11-15 tbot の停止を失敗とみなさないよう設定し、通知ロジックを修正 |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-02 | 2026-10-21 再解析ループを修正し、AWS ARNとアカウントIDのマスク機能を追加 |
 | [resume](repos/resume/) 🌐 | インフラエンジニアの職務経歴書をYAMLで管理し、個人情報チェックを経て静的サイトとして自動公開する仕組みです。 | 2026-11-30 | 2026-11-30 連絡先のメールアドレスを追加 |
-| [homelab-vault](repos/homelab-vault/) 🔒 | 自宅環境のパスワード管理と、AIエージェントが秘密情報を見ずに利用するための仲介基盤を提供する。 | 2026-11-29 | 2026-11-29 envバックアップの申請・承認ワークフローを追加 |
 | [homelab-siem](repos/homelab-siem/) 🔒 | 自宅環境のログをWazuhで集約し、ローカルLLMで分析してSlackへ通知するSIEM基盤です。 | 2026-11-24 | 2026-11-24 nginx の HTTP/2 RCE 対応のため redirect の nginx を 1.30.7 に更新 |
 | [homelab-energy](repos/homelab-energy/) 🔒 | スマートプラグとサーバーの電力データを収集し、Home Assistant経由でPrometheusに蓄積して電気代を可視化する。 | 2026-11-19 | 2026-11-19 ダッシュボードパネルの名称を統一し、再実行時の位置・サイズ・タイトルの保持機能を追加 |
-| [local-llm-stack](repos/local-llm-stack/) 🔒 | ローカルLLM環境で、メタ検索とチャットUIをコンテナ化して統合運用するためのセットアップツールです。 | 2026-11-19 | 2026-11-19 .gitignore に .env とログの除外設定を追加 |
 | [stackchan-zundamon](repos/stackchan-zundamon/) 🔒 | PrometheusアラートやSlack投稿、気象・地震情報をM5Stack機器でVOICEVOX音声として読み上げるシステム。 | 2026-11-15 | 2026-11-15 voicevoxのヘルスチェックをbashの/dev/tcpに修正 |
-| [auto-remediator](repos/auto-remediator/) 🔒 | Prometheusアラートを契機にローカルLLMで障害を自動調査し、Slack承認を経て復旧する仕組み。 | 2026-11-15 | 2026-11-15 tbot の停止を失敗とみなさないよう設定し、通知ロジックを修正 |
 | [homelab-teleport](repos/homelab-teleport/) 🔒 | 自宅環境のSSH接続をTeleportの短命証明書認証に置き換え、固定鍵のリスクを低減する。 | 2026-11-11 | 2026-10-19 バージョンを20261019155240に更新 |
 | [camrec](repos/camrec/) 🔒 | 監視カメラの映像をブラウザでリアルタイム表示し、指定カメラの録画データをNASへ自動保存するシステム。 | 2026-11-11 | 2026-06-22 RTSPリレーのハング防止にタイムアウトを追加 |
 | [home-heartbeat](repos/home-heartbeat/) 🔒 | 自宅サーバの死活監視を、外部サービスへの定期送信のみで実現する。受信ポートを開けずにダウンを検知できる。 | 2026-10-20 | 2026-10-20 Healthchecks.io による push 型死活監視機能を追加 |
