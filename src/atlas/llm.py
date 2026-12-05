@@ -96,10 +96,35 @@ def normalize_analysis(raw: dict) -> dict:
     }
 
 
+def _canonical(name: str) -> str:
+    """タグ省略時は :latest とみなす (Ollama と同じ扱い)。"""
+    return name if ":" in name.rsplit("/", 1)[-1] else f"{name}:latest"
+
+
+def choose_model(configured: str, available: list[str], loaded: list[str], fallbacks: tuple[str, ...]) -> str | None:
+    """使うモデルを決める。設定のモデルが無ければ 代替候補 → 読み込み済み → 一覧の先頭 の順に選ぶ。
+
+    Ollama 側でモデルを入れ替えても、設定の書き換え漏れで止まらないようにするため。
+    読み込み済みのモデルを優先するのは、別のモデルを呼ぶと Ollama が読み込み直し (数分) を起こすから。
+    """
+    names = {_canonical(n): n for n in available}
+    if _canonical(configured) in names:
+        return configured
+    for name in [*fallbacks, *loaded, *available]:
+        if _canonical(name) in names:
+            return names[_canonical(name)]
+    return None
+
+
 class OllamaClient:
-    def __init__(self, base_url: str, model: str, timeout: int, num_ctx: int, disable_think: bool, prompts_dir: Path):
+    def __init__(
+        self, base_url: str, model: str, timeout: int, num_ctx: int, disable_think: bool, prompts_dir: Path,
+        fallback_models: tuple[str, ...] = (),
+    ):
+        self._base = base_url
         self._url = f"{base_url}/api/chat"
         self._model = model
+        self._fallbacks = fallback_models
         self._timeout = timeout
         self._num_ctx = num_ctx
         self._disable_think = disable_think
@@ -126,8 +151,15 @@ class OllamaClient:
             raise LLMError(f"Ollama の応答が {int(read_timeout)} 秒以内に返りませんでした") from exc
         except requests.RequestException as exc:
             raise LLMError(f"Ollama に接続できません: {type(exc).__name__}") from exc
+        if resp.status_code == 404 and self.ensure_model():
+            # 実行中にモデルが消された場合も、切り替えたモデルで 1 回だけやり直す
+            payload["model"] = self._model
+            try:
+                resp = requests.post(self._url, json=payload, timeout=(10, read_timeout))
+            except requests.RequestException as exc:
+                raise LLMError(f"Ollama に接続できません: {type(exc).__name__}") from exc
         if resp.status_code != 200:
-            raise LLMError(f"Ollama がエラーを返しました ({resp.status_code})")
+            raise LLMError(f"Ollama がエラーを返しました ({resp.status_code}、モデル {self._model})")
         try:
             return json.loads(resp.json()["message"]["content"])
         except (KeyError, ValueError) as exc:
@@ -145,6 +177,38 @@ class OllamaClient:
         return _clip(self._chat(self._prompt("merge_line.txt"), user, MERGE_SCHEMA, timeout).get("line"), 80)
 
     def ping(self) -> list[str]:
-        resp = requests.get(self._url.replace("/api/chat", "/api/tags"), timeout=10)
+        resp = requests.get(f"{self._base}/api/tags", timeout=10)
         resp.raise_for_status()
         return [m["name"] for m in resp.json().get("models", [])]
+
+    def _loaded(self) -> list[str]:
+        try:
+            resp = requests.get(f"{self._base}/api/ps", timeout=10)
+            resp.raise_for_status()
+            return [m["name"] for m in resp.json().get("models", [])]
+        except (requests.RequestException, ValueError, KeyError):
+            return []
+
+    @property
+    def model(self) -> str:
+        return self._model
+
+    def ensure_model(self) -> str | None:
+        """設定のモデルが Ollama に無ければ使えるモデルへ切り替え、通知用の文を返す (切り替えなければ None)。
+
+        Ollama に接続できないときは何もしない (解析時の通常のエラーとして扱う)。
+        """
+        try:
+            available = self.ping()
+        except (requests.RequestException, ValueError, KeyError):
+            return None
+        if not available:
+            return None
+        chosen = choose_model(self._model, available, self._loaded(), self._fallbacks)
+        if chosen is None or chosen == self._model:
+            return None
+        previous, self._model = self._model, chosen
+        return (
+            f":warning: OLLAMA_MODEL の {previous} が Ollama にないため {chosen} で解析しました。"
+            f" .env の OLLAMA_MODEL を見直してください"
+        )

@@ -113,6 +113,7 @@ class Pipeline:
         self.llm = OllamaClient(
             settings.ollama_url, settings.ollama_model, settings.ollama_timeout_sec,
             settings.ollama_num_ctx, settings.ollama_disable_think, settings.prompts_dir,
+            settings.ollama_fallback_models,
         )
         self.collector = SourceCollector(PathFilter(settings.extra_exclude_globs), self.sanitizer, settings.max_input_chars)
         self.renderer = Renderer(settings.templates_dir)
@@ -307,6 +308,10 @@ class Pipeline:
         attempts = self.store.attempts()
         order = sorted(visible, key=lambda r: attempts.get(r.name, (0, ""))[0])
         self._log.info("対象 %d 件 (非表示 %d 件)", len(visible), len(repos) - len(visible))
+        switched = self.llm.ensure_model()
+        if switched:
+            self._log.warning(switched)
+            report.notes.append(switched)
 
         entries = []
         for i, repo in enumerate(order, 1):

@@ -76,3 +76,52 @@ def test_store_attempts(tmp_path):
     assert store.attempts()["demo"][0] == 2
     store.record_attempt("demo", ok=True)
     assert store.attempts()["demo"][0] == 0
+
+
+def test_choose_model_keeps_configured():
+    from atlas.llm import choose_model
+    assert choose_model("local-llm", ["local-llm:latest", "x:1"], [], ()) == "local-llm"
+
+
+def test_choose_model_prefers_fallback_then_loaded_then_first():
+    from atlas.llm import choose_model
+    avail = ["a:1", "b:1", "local-llm:latest"]
+    assert choose_model("old:latest", avail, ["b:1"], ("local-llm:latest",)) == "local-llm:latest"
+    assert choose_model("old:latest", avail, ["b:1"], ("gone:1",)) == "b:1"
+    assert choose_model("old:latest", avail, [], ()) == "a:1"
+    assert choose_model("old:latest", [], [], ()) is None
+
+
+def test_ensure_model_switches_and_retries_on_404(monkeypatch, tmp_path):
+    import json as _json
+    from atlas import llm as llm_mod
+
+    class Resp:
+        def __init__(self, code, body):
+            self.status_code, self._body = code, body
+
+        def json(self):
+            return self._body
+
+        def raise_for_status(self):
+            pass
+
+    posted = []
+
+    def fake_get(url, timeout):
+        if url.endswith("/api/tags"):
+            return Resp(200, {"models": [{"name": "new:latest"}]})
+        return Resp(200, {"models": [{"name": "new:latest"}]})
+
+    def fake_post(url, json, timeout):
+        posted.append(json["model"])
+        if json["model"] != "new:latest":
+            return Resp(404, {"error": "model not found"})
+        return Resp(200, {"message": {"content": _json.dumps({"line": "ok"})}})
+
+    monkeypatch.setattr(llm_mod.requests, "get", fake_get)
+    monkeypatch.setattr(llm_mod.requests, "post", fake_post)
+    (tmp_path / "merge_line.txt").write_text("sys", encoding="utf-8")
+    client = llm_mod.OllamaClient("http://o", "old:latest", 10, 1024, True, tmp_path)
+    assert client.summarize_merge("r", "t", "b") == "ok"
+    assert posted == ["old:latest", "new:latest"] and client.model == "new:latest"
