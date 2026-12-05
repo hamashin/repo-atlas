@@ -34,6 +34,7 @@ class Settings:
     git_author_email: str
     ollama_url: str
     ollama_model: str
+    ollama_fallback_models: tuple[str, ...]
     ollama_timeout_sec: int
     ollama_num_ctx: int
     ollama_disable_think: bool
@@ -107,6 +108,7 @@ class Settings:
             git_author_email=req("GIT_AUTHOR_EMAIL"),
             ollama_url=req("OLLAMA_URL").rstrip("/"),
             ollama_model=req("OLLAMA_MODEL"),
+            ollama_fallback_models=_csv(opt("OLLAMA_FALLBACK_MODELS", "local-llm:latest")),
             ollama_timeout_sec=int(opt("OLLAMA_TIMEOUT_SEC", "240")),
             ollama_num_ctx=int(opt("OLLAMA_NUM_CTX", "16384")),
             ollama_disable_think=_bool(opt("OLLAMA_DISABLE_THINK", "true")),
