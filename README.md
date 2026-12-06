@@ -15,15 +15,16 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-29 件 (最終生成: 2026-12-06 08:47 JST)
+29 件 (最終生成: 2026-12-07 08:02 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。 | 2026-12-07 | 2026-12-07 memory: 2026-12-07 03:17:02 (35 ファイル) を追加 |
+| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-06 | 2026-12-02 デプロイスクリプトを追加 |
+| [iptvrec](repos/iptvrec/) 🔒 | M3UリストからIPTVをブラウザで視聴・録画し、EPG連携でスケジュール管理するWebアプリ。 | 2026-12-06 | 2026-03-05 READMEに画像付き操作マニュアルを追加 |
 | [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-06 | 2026-10-21 再解析ループを修正し、AWS ARNとアカウントIDのマスク機能を追加 |
 | [home-netmap](repos/home-netmap/) 🔒 | 自宅LANのネットワーク構成図と機器一覧を自動生成し、VM/CTやホストの稼働状態・接続関係を可視化する。 | 2026-12-06 | 2026-12-06 netmap: 構成変更を検出 |
 | [touring-app](repos/touring-app/) 🔒 | バイクツーリングの行き先を、車両・時間・天候からルールベースで提案し、実経路と経由地を計算するPWAです。 | 2026-12-05 | 2026-12-04 定休日・営業時間に基づく提案除外機能を追加 |
-| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-05 | 2026-12-02 デプロイスクリプトを追加 |
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のプロジェクト別メモリーを毎日バックアップし、秘密情報の混入を検出・通知する仕組みを提供します。 | 2026-12-05 | 2026-12-05 メモリファイルを4件更新 |
 | [local-llm-stack](repos/local-llm-stack/) 🔒 | macOS環境でローカルLLMの周辺サービスとして、SearXNGとOpen WebUIをpodmanコンテナで統合的に管理・自動起動するためのスクリプト集です。 | 2026-12-02 | 2026-12-02 外付けディスク対応のため、launchd の起動方法を専用アプリ経由に変更 |
 | [homelab-vault](repos/homelab-vault/) 🔒 | 自宅環境のパスワード管理と、AIエージェントが秘密情報を見ずに利用するための仲介基盤を提供する。 | 2026-12-02 | 2026-12-02 承認ダイアログを廃止し、Slack に操作記録を送信する機能を追加 |
 | [auto-remediator](repos/auto-remediator/) 🔒 | Prometheusアラートを契機にローカルLLMで障害を自動調査し、Slack承認を経て復旧する仕組み。 | 2026-12-02 | 2026-11-15 tbot の停止を失敗とみなさないよう設定し、通知ロジックを修正 |
@@ -38,7 +39,6 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 | [catchall-mail-notifier](repos/catchall-mail-notifier/) 🔒 | 独自ドメイン宛のメールを事前設定なしで受信し、Slack通知や管理者への転送を自動化するCloudflare Email Workerです。 | 2026-10-14 | 2026-10-14 catch-all 受信と Slack 通知を行う Worker を追加 |
 | [ascon_at08](repos/ascon_at08/) 🔒 | ASCON AT-08 タブレットで Ubuntu を安定動作させるためのブートローダ置換と画面表示修正スクリプト集。 | 2026-10-12 | 2026-10-06 セットアップ手順の記録を追加 |
 | [claude-diary-pages](repos/claude-diary-pages/) 🔒 | Claude Code による開発セッションのログを Markdown 形式で保存し、静的サイトジェネレーターで検索可能な日記サイトとして公開するリポジトリです。 | 2026-09-29 | 2026-09-29 2026-09-29 の日記を追加 |
-| [iptvrec](repos/iptvrec/) 🔒 | M3UリストからIPTVをブラウザで視聴・録画し、EPG連携でスケジュール管理するWebアプリ。 | 2026-09-04 | 2026-03-05 READMEに画像付き操作マニュアルを追加 |
 | [kendo-keychain](repos/kendo-keychain/) 🔒 | 剣道垂ネームをモチーフにした3Dプリント用キーホルダーを、Web入力から3MFデータとして自動生成するシステム。 | 2026-06-25 | 2026-06-25 複数書体対応、印刷品質改善、3Dプレビューのフォント反映を追加 |
 | [chime2slack](repos/chime2slack/) 🔒 | ドアホンの点灯を検知してカメラ画像を撮影し、Slackに通知するシステム。 | 2026-02-27 | 2026-02-27 音声通知を廃止し、ファイルアップロードAPIに変更 |
 | [camera_viewer](repos/camera_viewer/) 🔒 | RTSP対応カメラ4台の映像をHLS変換し、ブラウザで2×2グリッド表示する監視システム。 | 2025-12-12 | 2025-12-12 READMEのMarkdownリンク形式を修正 |
