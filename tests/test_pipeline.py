@@ -66,6 +66,9 @@ class FakeLLM:
     def summarize_merge(self, name, title, body, timeout=None):
         return "機能を追加"
 
+    def ensure_model(self):
+        return getattr(self, "switch_note", None)
+
 
 class NoLeaks:
     def scan_dir(self, path):
@@ -198,3 +201,10 @@ def test_dry_run_does_not_push(tmp_path, remote):
     report = _pipeline(_settings(tmp_path, remote, DRY_RUN="true"), gh, FakeLLM()).run()
     assert report.pushed
     assert _remote_file(remote, "README.md") == "init\n"
+
+
+def test_model_switch_is_notified(tmp_path, remote):
+    llm = FakeLLM()
+    llm.switch_note = ":warning: OLLAMA_MODEL の old が Ollama にないため new で解析しました。"
+    report = _pipeline(_settings(tmp_path, remote), FakeGitHub([_meta("tool-a", 1)]), llm).run()
+    assert llm.switch_note in report.notes and report.needs_notice()
