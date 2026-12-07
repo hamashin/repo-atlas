@@ -25,8 +25,8 @@ Python / podman / SQLite / Ollama / Jinja2 / Graphviz / gitleaks / Slack API / G
 
 ## 更新情報
 
-- 最終更新日: 2026-12-06
-- 最後にマージされた改修: 2026-10-21 再解析ループを修正し、AWS ARNとアカウントIDのマスク機能を追加
+- 最終更新日: 2026-12-07
+- 最後にマージされた改修: 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加
 - GitHub: https://github.com/hamashin/repo-atlas
 
 ---
