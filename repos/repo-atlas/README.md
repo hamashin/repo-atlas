@@ -25,7 +25,7 @@ Python / podman / SQLite / Ollama / Jinja2 / Graphviz / gitleaks / Slack API / G
 
 ## 更新情報
 
-- 最終更新日: 2026-12-08
+- 最終更新日: 2026-12-09
 - 最後にマージされた改修: 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加
 - GitHub: https://github.com/hamashin/repo-atlas
 
