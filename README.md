@@ -15,20 +15,21 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-31 件 (最終生成: 2026-12-14 08:00 JST)
+32 件 (最終生成: 2026-12-15 08:05 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-13 | 2026-12-02 デプロイスクリプトを追加 |
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-13 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日自動でバックアップし、秘密情報の混入を防ぐ。 | 2026-12-12 | 2026-12-12 memory: 2026-12-12 03:17:06 (3 ファイル) を追加 |
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のプロジェクト別メモリーを毎日バックアップし、秘密情報の混入を防ぐためのリポジトリ。 | 2026-12-15 | 2026-12-15 memory: 2026-12-15 03:17:01 (5 ファイル) |
+| [home-portal](repos/home-portal/) 🔒 | 家の中だけで使う家族向けポータル。天気・交通・カメラ・サーバー状況などを1画面に集約する。 | 2026-12-14 | 2026-12-14 SESAME鍵表示・家の帯改版・ファビコン追加 |
+| [local-llm-stack](repos/local-llm-stack/) 🔒 | mac-mini上でpodmanによりSearXNGとOpen WebUIを常駐させ、ローカルLLM(Ollama)のウェブ検索基盤とチャットUIを提供する。 | 2026-12-14 | 2026-12-14 start.sh に外付けディスクマウント待ちと失敗時通知を追加 |
+| [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-14 | 2026-12-14 Wazuh を 4.14.11 に上げ、Ansible の hold 挙動と inventory を修正 |
+| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-14 | 2026-12-02 デプロイスクリプトを追加 |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-14 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
 | [it-consult-profile](repos/it-consult-profile/) 🔒 | IT導入相談の自己紹介資料をWeb・文書・パワポで生成する。 | 2026-12-11 | 2026-12-11 パワポの PDF を追加 |
-| [homelab-siem](repos/homelab-siem/) 🔒 | 自宅環境のログをWazuhで集約し、ローカルLLMで分析してSlackへ通知するSIEM基盤です。 | 2026-12-11 | 2026-11-24 nginx の HTTP/2 RCE 対応のため redirect の nginx を 1.30.7 に更新 |
 | [local-llm-mcp](repos/local-llm-mcp/) 🔒 | ローカルLLMで要約・回答だけ返すMCPサーバー。守るフォルダの直接読み取りを止めるガード付き。 | 2026-12-08 | 2026-12-08 ガード: 守るフォルダーの中身を直接読むのを止めるフック |
 | [touring-app](repos/touring-app/) 🔒 | 出発地・時間・行き方・天気からツーリングの行き先候補を出し、行程と天気をつけてGoogle マップで開けるWebアプリ。 | 2026-12-07 | 2026-12-07 検査スクリプトでMacのAppleDoubleファイルを除外 |
 | [iptvrec](repos/iptvrec/) 🔒 | M3UリストからIPTVをブラウザで視聴・録画し、EPG連携でスケジュール管理するWebアプリ。 | 2026-12-07 | 2026-03-05 READMEに画像付き操作マニュアルを追加 |
 | [home-netmap](repos/home-netmap/) 🔒 | 自宅LANのネットワーク構成図と機器一覧を自動生成し、VM/CTやホストの稼働状態・接続関係を可視化する。 | 2026-12-06 | 2026-12-06 netmap: 構成変更を検出 |
-| [local-llm-stack](repos/local-llm-stack/) 🔒 | macOS環境でローカルLLMの周辺サービスとして、SearXNGとOpen WebUIをpodmanコンテナで統合的に管理・自動起動するためのスクリプト集です。 | 2026-12-02 | 2026-12-02 外付けディスク対応のため、launchd の起動方法を専用アプリ経由に変更 |
 | [homelab-vault](repos/homelab-vault/) 🔒 | 自宅環境のパスワード管理と、AIエージェントが秘密情報を見ずに利用するための仲介基盤を提供する。 | 2026-12-02 | 2026-12-02 承認ダイアログを廃止し、Slack に操作記録を送信する機能を追加 |
 | [auto-remediator](repos/auto-remediator/) 🔒 | Prometheusアラートを契機にローカルLLMで障害を自動調査し、Slack承認を経て復旧する仕組み。 | 2026-12-02 | 2026-11-15 tbot の停止を失敗とみなさないよう設定し、通知ロジックを修正 |
 | [resume](repos/resume/) 🌐 | インフラエンジニアの職務経歴書をYAMLで管理し、個人情報チェックを経て静的サイトとして自動公開する仕組みです。 | 2026-11-30 | 2026-11-30 連絡先のメールアドレスを追加 |
