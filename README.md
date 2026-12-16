@@ -15,16 +15,17 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-32 件 (最終生成: 2026-12-16 08:00 JST)
+32 件 (最終生成: 2026-12-17 08:04 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-15 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のプロジェクト別メモリーを毎日バックアップし、秘密情報の混入を防ぐためのリポジトリ。 | 2026-12-15 | 2026-12-15 memory: 2026-12-15 03:17:01 (5 ファイル) |
-| [home-portal](repos/home-portal/) 🔒 | 家の中だけで使う家族向けポータル。天気・交通・カメラ・サーバー状況などを1画面に集約する。 | 2026-12-14 | 2026-12-14 SESAME鍵表示・家の帯改版・ファビコン追加 |
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぎながら Git の backup ブランチへ保存する。 | 2026-12-17 | 2026-12-17 memory: 2026-12-17 03:17:04 (3 ファイル) |
+| [home-portal](repos/home-portal/) 🔒 | 家族が家の中で出かける前や家にいるときに知りたい情報（天気・交通・カメラ・サーバー状況）を一枚の画面で確認できる家庭内ポータル。 | 2026-12-16 | 2026-12-16 鍵の取得をAPI上限内に収め、429時の再試行と札の表示を修正 |
+| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-16 | 2026-12-02 デプロイスクリプトを追加 |
+| [resume](repos/resume/) 🌐 | YAMLで管理した職務経歴から静的サイトを自動生成し、GitHub Pagesで公開する。 | 2026-12-16 | 2026-12-16 水力発電2次開発の期間表示を継続中に変更し、毎月再ビルドのスケジュールを追加 |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-16 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
 | [local-llm-stack](repos/local-llm-stack/) 🔒 | mac-mini上でpodmanによりSearXNGとOpen WebUIを常駐させ、ローカルLLM(Ollama)のウェブ検索基盤とチャットUIを提供する。 | 2026-12-14 | 2026-12-14 start.sh に外付けディスクマウント待ちと失敗時通知を追加 |
 | [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-14 | 2026-12-14 Wazuh を 4.14.11 に上げ、Ansible の hold 挙動と inventory を修正 |
-| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-14 | 2026-12-02 デプロイスクリプトを追加 |
 | [it-consult-profile](repos/it-consult-profile/) 🔒 | IT導入相談の自己紹介資料をWeb・文書・パワポで生成する。 | 2026-12-11 | 2026-12-11 パワポの PDF を追加 |
 | [local-llm-mcp](repos/local-llm-mcp/) 🔒 | ローカルLLMで要約・回答だけ返すMCPサーバー。守るフォルダの直接読み取りを止めるガード付き。 | 2026-12-08 | 2026-12-08 ガード: 守るフォルダーの中身を直接読むのを止めるフック |
 | [touring-app](repos/touring-app/) 🔒 | 出発地・時間・行き方・天気からツーリングの行き先候補を出し、行程と天気をつけてGoogle マップで開けるWebアプリ。 | 2026-12-07 | 2026-12-07 検査スクリプトでMacのAppleDoubleファイルを除外 |
@@ -32,7 +33,6 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 | [home-netmap](repos/home-netmap/) 🔒 | 自宅LANのネットワーク構成図と機器一覧を自動生成し、VM/CTやホストの稼働状態・接続関係を可視化する。 | 2026-12-06 | 2026-12-06 netmap: 構成変更を検出 |
 | [homelab-vault](repos/homelab-vault/) 🔒 | 自宅環境のパスワード管理と、AIエージェントが秘密情報を見ずに利用するための仲介基盤を提供する。 | 2026-12-02 | 2026-12-02 承認ダイアログを廃止し、Slack に操作記録を送信する機能を追加 |
 | [auto-remediator](repos/auto-remediator/) 🔒 | Prometheusアラートを契機にローカルLLMで障害を自動調査し、Slack承認を経て復旧する仕組み。 | 2026-12-02 | 2026-11-15 tbot の停止を失敗とみなさないよう設定し、通知ロジックを修正 |
-| [resume](repos/resume/) 🌐 | インフラエンジニアの職務経歴書をYAMLで管理し、個人情報チェックを経て静的サイトとして自動公開する仕組みです。 | 2026-11-30 | 2026-11-30 連絡先のメールアドレスを追加 |
 | [homelab-energy](repos/homelab-energy/) 🔒 | スマートプラグとサーバーの電力データを収集し、Home Assistant経由でPrometheusに蓄積して電気代を可視化する。 | 2026-11-19 | 2026-11-19 ダッシュボードパネルの名称を統一し、再実行時の位置・サイズ・タイトルの保持機能を追加 |
 | [stackchan-zundamon](repos/stackchan-zundamon/) 🔒 | PrometheusアラートやSlack投稿、気象・地震情報をM5Stack機器でVOICEVOX音声として読み上げるシステム。 | 2026-11-15 | 2026-11-15 voicevoxのヘルスチェックをbashの/dev/tcpに修正 |
 | [homelab-teleport](repos/homelab-teleport/) 🔒 | 自宅環境のSSH接続をTeleportの短命証明書認証に置き換え、固定鍵のリスクを低減する。 | 2026-11-11 | 2026-10-19 バージョンを20261019155240に更新 |
