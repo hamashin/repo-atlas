@@ -15,17 +15,17 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-33 件 (最終生成: 2026-12-20 08:02 JST)
+33 件 (最終生成: 2026-12-21 08:06 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日自動でバックアップし、秘密情報の混入を防ぐツール。 | 2026-12-20 | 2026-12-20 memory: 2026-12-20 03:17:03 (2 ファイル) |
-| [sim-manager](repos/sim-manager/) 🔒 | MNP管理.xlsx を Web 化し、SIM 契約をブラウザから管理する。 | 2026-12-20 | 2026-10-03 初期コミット |
-| [home-portal](repos/home-portal/) 🔒 | 家族が家の中で出かける前や家にいるときに知りたい情報（天気・交通・カメラ・サーバー状況）を一枚の画面で確認できる家庭内ポータル。 | 2026-12-19 | 2026-12-16 鍵の取得をAPI上限内に収め、429時の再試行と札の表示を修正 |
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-19 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日自動でバックアップし、秘密情報の混入を防ぐリポジトリ。 | 2026-12-21 | 2026-12-21 memory: 2026-12-21 03:17:05 (2 ファイル) |
+| [sim-manager](repos/sim-manager/) 🔒 | MNP管理.xlsxのSIM契約・割賦管理をWebアプリ化し、契約一覧や名義×回線系統の集計、最短解約日などを確認・編集できるようにする。 | 2026-12-20 | 2026-12-20 favicon追加、再配備時の80番の古いIP参照とquadlet HealthCmdの%%修正 |
+| [home-portal](repos/home-portal/) 🔒 | 家庭内LAN限定の家族向けポータルで、天気・交通遅延・カメラ映像・サーバー稼働などを1画面に集約し、裏で定期取得してキャッシュする。 | 2026-12-20 | 2026-12-20 「よく使うページ」を各サービスのアイコンで並べる |
+| [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートを契機に SSH で障害調査し、ローカル LLM で原因分析、Slack スタンプ承認で復旧コマンドを実行する自動障害対応システム。 | 2026-12-20 | 2026-12-20 Suricata の再読み込みコマンドとホスト設定を修正 |
+| [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-20 | 2026-12-20 Mac の待ち受けポート (533) と rootcheck 55555 (510) の誤検知を抑える |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-20 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
 | [touring-app](repos/touring-app/) 🔒 | 出発地・時間・行き方・天気からツーリングの行き先候補を出し、行程と天気をつけ、Google マップで開ける Web アプリ。 | 2026-12-18 | 2026-12-18 v1.9.0リリース：質問飛ぶバグ修正、検索待ち表示追加、スポット表取り込み |
-| [auto-remediator](repos/auto-remediator/) 🔒 | Prometheusアラートを契機にローカルLLMで障害を自動調査し、Slack承認を経て復旧する仕組み。 | 2026-12-17 | 2026-11-15 tbot の停止を失敗とみなさないよう設定し、通知ロジックを修正 |
-| [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-17 | 2026-12-14 Wazuh を 4.14.11 に上げ、Ansible の hold 挙動と inventory を修正 |
 | [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-16 | 2026-12-02 デプロイスクリプトを追加 |
 | [resume](repos/resume/) 🌐 | YAMLで管理した職務経歴から静的サイトを自動生成し、GitHub Pagesで公開する。 | 2026-12-16 | 2026-12-16 水力発電2次開発の期間表示を継続中に変更し、毎月再ビルドのスケジュールを追加 |
 | [local-llm-stack](repos/local-llm-stack/) 🔒 | mac-mini上でpodmanによりSearXNGとOpen WebUIを常駐させ、ローカルLLM(Ollama)のウェブ検索基盤とチャットUIを提供する。 | 2026-12-14 | 2026-12-14 start.sh に外付けディスクマウント待ちと失敗時通知を追加 |
