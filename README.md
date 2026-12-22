@@ -15,14 +15,14 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-33 件 (最終生成: 2026-12-22 08:03 JST)
+33 件 (最終生成: 2026-12-23 08:01 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。 | 2026-12-22 | 2026-12-22 memory: 2026-12-22 03:17:06 (2 ファイル) |
-| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-21 | 2026-12-02 デプロイスクリプトを追加 |
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。 | 2026-12-23 | 2026-12-23 memory: 2026-12-23 03:17:01 (1 ファイル) を追加 |
+| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-22 | 2026-12-02 デプロイスクリプトを追加 |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-22 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
 | [home-portal](repos/home-portal/) 🔒 | 家庭内LANで家族が1枚の画面から天気・交通・カメラ・サーバー状況を確認できるポータル。 | 2026-12-21 | 2026-12-21 サーバー稼働判定を 2 分間の応答有無に変更 |
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-21 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
 | [sim-manager](repos/sim-manager/) 🔒 | MNP管理.xlsxのSIM契約・割賦管理をWebアプリ化し、契約一覧や名義×回線系統の集計、最短解約日などを確認・編集できるようにする。 | 2026-12-20 | 2026-12-20 favicon追加、再配備時の80番の古いIP参照とquadlet HealthCmdの%%修正 |
 | [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートを契機に SSH で障害調査し、ローカル LLM で原因分析、Slack スタンプ承認で復旧コマンドを実行する自動障害対応システム。 | 2026-12-20 | 2026-12-20 Suricata の再読み込みコマンドとホスト設定を修正 |
 | [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-20 | 2026-12-20 Mac の待ち受けポート (533) と rootcheck 55555 (510) の誤検知を抑える |
