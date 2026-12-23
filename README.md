@@ -15,14 +15,14 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-34 件 (最終生成: 2026-12-24 08:30 JST)
+33 件 (最終生成: 2026-12-24 08:42 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [l04c-cm7](repos/l04c-cm7/) 🌐 | Optimus chat L-04C CFW | 2026-12-24 | なし |
+| [choukan-infra](repos/choukan-infra/) 🔒 | 自宅ラボ向けの私用新聞を毎朝6時に自動発行するインフラ。 | 2026-12-24 | 2026-12-23 段の実行中判定と install.sh の細部を修正 |
 | [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-24 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
+| [l04c-cm7](repos/l04c-cm7/) 🌐 | Optimus chat L-04C CFW | 2026-12-24 | なし |
 | [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。 | 2026-12-24 | 2026-12-24 memory: 2026-12-24 03:17:03 (4 ファイル) |
-| [choukan-infra](repos/choukan-infra/) 🔒 | 自宅ラボ向けの私用新聞を毎朝6時に自動発行するインフラ。 | 2026-12-23 | 2026-12-23 段の実行中判定と install.sh の細部を修正 |
 | [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートを契機に SSH で障害調査し、ローカル LLM で原因分析、Slack スタンプ承認で復旧する自動運用システム。 | 2026-12-23 | 2026-12-23 朝刊インフラ向けに読み取り専用のGET /api/v1/eventsを追加 |
 | [home-portal](repos/home-portal/) 🔒 | 家の中だけで使う家族向けポータル。天気・交通・カメラ・サーバー状況を1枚の画面に集約する。 | 2026-12-23 | 2026-12-23 ポータルに朝刊インフラへのタブとよく使うページへのリンクを追加 |
 | [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボのログを Wazuh で一元管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-23 | 2026-12-23 news_ro ユーザーを .env で管理し恒久化 |
@@ -44,7 +44,6 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 | [catchall-mail-notifier](repos/catchall-mail-notifier/) 🔒 | 独自ドメイン宛のメールを事前設定なしで受信し、Slack通知や管理者への転送を自動化するCloudflare Email Workerです。 | 2026-10-14 | 2026-10-14 catch-all 受信と Slack 通知を行う Worker を追加 |
 | [ascon_at08](repos/ascon_at08/) 🔒 | ASCON AT-08 タブレットで Ubuntu を安定動作させるためのブートローダ置換と画面表示修正スクリプト集。 | 2026-10-12 | 2026-10-06 セットアップ手順の記録を追加 |
 | [claude-diary-pages](repos/claude-diary-pages/) 🔒 | Claude Code による開発セッションのログを Markdown 形式で保存し、静的サイトジェネレーターで検索可能な日記サイトとして公開するリポジトリです。 | 2026-09-29 | 2026-09-29 2026-09-29 の日記を追加 |
-| [kendo-keychain](repos/kendo-keychain/) 🔒 | 剣道垂ネームをモチーフにした3Dプリント用キーホルダーを、Web入力から3MFデータとして自動生成するシステム。 | 2026-06-25 | 2026-06-25 複数書体対応、印刷品質改善、3Dプレビューのフォント反映を追加 |
 | [chime2slack](repos/chime2slack/) 🔒 | ドアホンの点灯を検知してカメラ画像を撮影し、Slackに通知するシステム。 | 2026-02-27 | 2026-02-27 音声通知を廃止し、ファイルアップロードAPIに変更 |
 | [camera_viewer](repos/camera_viewer/) 🔒 | RTSP対応カメラ4台の映像をHLS変換し、ブラウザで2×2グリッド表示する監視システム。 | 2025-12-12 | 2025-12-12 READMEのMarkdownリンク形式を修正 |
 | [aws_utils_scripts](repos/aws_utils_scripts/) 🔒 | AWS環境の保守・監視を効率化するため、アラーム集計やRDSスナップショット検証、設定値のドキュメント化を行うスクリプト群。 | 2025-12-08 | 2025-12-08 sendmailのメールアドレス設定を更新 |
