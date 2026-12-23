@@ -229,7 +229,7 @@ def test_screenshot_is_embedded_and_kept(tmp_path, remote):
     assert "](../../screenshots/web-a.png)" in _remote_file(remote, "repos/web-a/README.md")
     assert "画面イメージ" not in _remote_file(remote, "repos/tool-b/README.md")
     index = _remote_file(remote, "README.md")
-    assert 'src="screenshots/web-a.png"' in index
+    assert "screenshots/" not in index  # 画像は個別ページだけに載せる
     assert "secret-repo" not in index
 
 

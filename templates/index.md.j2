@@ -25,15 +25,3 @@
 {% endfor %}
 
 🔒 非公開 / 🌐 公開 / 🗄️ アーカイブ済み
-{% if gallery %}
-
-## 画面イメージ
-
-Web サービスの画面です。非公開のサービスはダミーデータで撮影しています。
-
-| | | |
-|:---:|:---:|:---:|
-{% for row in gallery|batch(3) %}
-|{% for e in row %} [<img src="{{ e.screenshot }}" width="260" alt="{{ e.name }} の画面">](repos/{{ e.name }}/)<br>{{ e.name }} |{% endfor %}{{ "" }}
-{% endfor %}
-{% endif %}
