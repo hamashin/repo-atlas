@@ -16,11 +16,11 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-33 件 (最終生成: 2026-12-24 08:45 JST)
+33 件 (最終生成: 2026-12-24 08:51 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-24 | 2026-12-24 Web サービスのスクリーンショット掲載と通知手順を追加 |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-24 | 2026-12-24 トップREADMEから画面イメージを外し、各リポジトリページに限定 |
 | [choukan-infra](repos/choukan-infra/) 🔒 | 自宅ラボ向けの私用新聞を毎朝6時に自動発行するインフラ。 | 2026-12-24 | 2026-12-23 段の実行中判定と install.sh の細部を修正 |
 | [l04c-cm7](repos/l04c-cm7/) 🌐 | Optimus chat L-04C CFW | 2026-12-24 | なし |
 | [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。 | 2026-12-24 | 2026-12-24 memory: 2026-12-24 03:17:03 (4 ファイル) |
@@ -55,15 +55,3 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 | [cloudformation-util-master](repos/cloudformation-util-master/) 🔒 | AWS環境の構築と運用効率化を支援するCloudFormationテンプレート集。VPC設計からコスト削減、ログ管理、通知までを標準化し、複数プロジェクトで再利用可能にする。 | 2024-03-26 | 2024-03-26 CloudFormation用ユーティリティの初期コミットを追加 |
 
 🔒 非公開 / 🌐 公開 / 🗄️ アーカイブ済み
-
-## 画面イメージ
-
-Web サービスの画面です。非公開のサービスはダミーデータで撮影しています。
-
-| | | |
-|:---:|:---:|:---:|
-| [<img src="screenshots/choukan-infra.png" width="260" alt="choukan-infra の画面">](repos/choukan-infra/)<br>choukan-infra | [<img src="screenshots/home-portal.png" width="260" alt="home-portal の画面">](repos/home-portal/)<br>home-portal | [<img src="screenshots/touring-app.png" width="260" alt="touring-app の画面">](repos/touring-app/)<br>touring-app |
-| [<img src="screenshots/sim-manager.png" width="260" alt="sim-manager の画面">](repos/sim-manager/)<br>sim-manager | [<img src="screenshots/resume.png" width="260" alt="resume の画面">](repos/resume/)<br>resume | [<img src="screenshots/local-llm-stack.png" width="260" alt="local-llm-stack の画面">](repos/local-llm-stack/)<br>local-llm-stack |
-| [<img src="screenshots/it-consult-profile.png" width="260" alt="it-consult-profile の画面">](repos/it-consult-profile/)<br>it-consult-profile | [<img src="screenshots/iptvrec.png" width="260" alt="iptvrec の画面">](repos/iptvrec/)<br>iptvrec | [<img src="screenshots/homelab-energy.png" width="260" alt="homelab-energy の画面">](repos/homelab-energy/)<br>homelab-energy |
-| [<img src="screenshots/camrec.png" width="260" alt="camrec の画面">](repos/camrec/)<br>camrec | [<img src="screenshots/netmap.png" width="260" alt="netmap の画面">](repos/netmap/)<br>netmap | [<img src="screenshots/claude-diary-pages.png" width="260" alt="claude-diary-pages の画面">](repos/claude-diary-pages/)<br>claude-diary-pages |
-| [<img src="screenshots/camera_viewer.png" width="260" alt="camera_viewer の画面">](repos/camera_viewer/)<br>camera_viewer |
