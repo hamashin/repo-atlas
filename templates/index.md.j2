@@ -9,6 +9,7 @@
 - 前回から変更のあったリポジトリだけソースを取得し、**ローカルで動かしている LLM (Ollama)** で概要と構成を要約します。外部の AI サービスにソースは送りません。
 - 構成図は、LLM が出力した構造データを Graphviz で描画したものです。
 - 公開前に IP アドレス・MAC アドレス・内部ホスト名・認証情報などを除外・マスクし、生成物を再検査します。検出された場合は、そのリポジトリの更新を見送ります。
+- Web サービスのスクリーンショットは自動では撮らず、人が中身を確認した画像だけを Pull Request で追加します。
 - 生成物は bot が main に直接 push します。処理ロジックの変更は Pull Request で行います。
 
 詳しくは [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) を参照してください。
@@ -24,3 +25,15 @@
 {% endfor %}
 
 🔒 非公開 / 🌐 公開 / 🗄️ アーカイブ済み
+{% if gallery %}
+
+## 画面イメージ
+
+Web サービスの画面です。非公開のサービスはダミーデータで撮影しています。
+
+| | | |
+|:---:|:---:|:---:|
+{% for row in gallery|batch(3) %}
+|{% for e in row %} [<img src="{{ e.screenshot }}" width="260" alt="{{ e.name }} の画面">](repos/{{ e.name }}/)<br>{{ e.name }} |{% endfor %}{{ "" }}
+{% endfor %}
+{% endif %}

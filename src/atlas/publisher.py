@@ -12,6 +12,8 @@ from pathlib import Path, PurePosixPath
 
 INDEX_FILE = "README.md"
 REPOS_DIR = "repos"
+# PR で人が確認して追加する画像。bot は参照するだけで、書き換えも削除もしない
+SCREENSHOTS_DIR = "screenshots"
 
 
 class PublishError(Exception):
@@ -71,9 +73,10 @@ class AtlasWorkspace:
         self._git("clean", "-fdx", "--", INDEX_FILE, REPOS_DIR)
 
     def last_code_commit(self) -> str | None:
-        """生成物 (README.md と repos/) 以外が最後に変わったコミット。"""
+        """生成物 (README.md と repos/) と画像以外が最後に変わったコミット。"""
         out = self._git(
-            "log", "-1", "--format=%H", "--", ".", f":(exclude){INDEX_FILE}", f":(exclude){REPOS_DIR}"
+            "log", "-1", "--format=%H", "--", ".", f":(exclude){INDEX_FILE}", f":(exclude){REPOS_DIR}",
+            f":(exclude){SCREENSHOTS_DIR}",
         ).strip()
         return out or None
 
@@ -88,6 +91,13 @@ class AtlasWorkspace:
     def listed_names(self) -> set[str]:
         root = self.path / REPOS_DIR
         return {p.name for p in root.iterdir() if p.is_dir()} if root.exists() else set()
+
+    def screenshots(self) -> dict[str, str]:
+        """リポジトリ名 -> 画像のパス (リポジトリ直下からの相対)。"""
+        root = self.path / SCREENSHOTS_DIR
+        if not root.exists():
+            return {}
+        return {p.stem: f"{SCREENSHOTS_DIR}/{p.name}" for p in sorted(root.glob("*.png")) if p.is_file()}
 
     def write(self, rel: str, content: str) -> None:
         if not is_allowed_path(rel):

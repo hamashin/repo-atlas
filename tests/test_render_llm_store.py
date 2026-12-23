@@ -59,7 +59,7 @@ def test_render_pages():
 
 def test_store_migrate_and_roundtrip(tmp_path):
     store = StateStore(tmp_path / "s.db", ROOT / "migrations")
-    assert store.migrate() == ["0001_init", "0002_attempts"]
+    assert store.migrate() == ["0001_init", "0002_attempts", "0003_screenshot_notices"]
     assert store.migrate() == []
     store.save(RepoState("demo", "abc", "full", "1", {"summary": "x"}, "pr:1", "line"))
     got = store.get("demo")
@@ -125,3 +125,13 @@ def test_ensure_model_switches_and_retries_on_404(monkeypatch, tmp_path):
     client = llm_mod.OllamaClient("http://o", "old:latest", 10, 1024, True, tmp_path)
     assert client.summarize_merge("r", "t", "b") == "ok"
     assert posted == ["old:latest", "new:latest"] and client.model == "new:latest"
+
+
+def test_gallery_is_one_table():
+    entries = [
+        IndexEntry(f"web{i}", "x", "2026-12-24", "なし", False, False, f"screenshots/web{i}.png") for i in range(4)
+    ]
+    index = Renderer(ROOT / "templates").index("owner", entries, datetime(2026, 12, 24, 8, 0))
+    lines = index.split("## 画面イメージ")[1].splitlines()
+    start = lines.index("|:---:|:---:|:---:|")
+    assert lines[start + 1].count("<img") == 3 and lines[start + 2].count("<img") == 1
