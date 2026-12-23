@@ -15,18 +15,18 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-34 件 (最終生成: 2026-12-24 08:07 JST)
+34 件 (最終生成: 2026-12-24 08:30 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
+| [l04c-cm7](repos/l04c-cm7/) 🌐 | Optimus chat L-04C CFW | 2026-12-24 | なし |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-24 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
 | [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。 | 2026-12-24 | 2026-12-24 memory: 2026-12-24 03:17:03 (4 ファイル) |
 | [choukan-infra](repos/choukan-infra/) 🔒 | 自宅ラボ向けの私用新聞を毎朝6時に自動発行するインフラ。 | 2026-12-23 | 2026-12-23 段の実行中判定と install.sh の細部を修正 |
 | [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートを契機に SSH で障害調査し、ローカル LLM で原因分析、Slack スタンプ承認で復旧する自動運用システム。 | 2026-12-23 | 2026-12-23 朝刊インフラ向けに読み取り専用のGET /api/v1/eventsを追加 |
 | [home-portal](repos/home-portal/) 🔒 | 家の中だけで使う家族向けポータル。天気・交通・カメラ・サーバー状況を1枚の画面に集約する。 | 2026-12-23 | 2026-12-23 ポータルに朝刊インフラへのタブとよく使うページへのリンクを追加 |
 | [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボのログを Wazuh で一元管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-23 | 2026-12-23 news_ro ユーザーを .env で管理し恒久化 |
 | [touring-app](repos/touring-app/) 🔒 | 出発地・時間・行き方・天気からツーリングの行き先候補を出し、行程と天気をつけ、Google マップで開ける Web アプリ。 | 2026-12-23 | 2026-12-18 v1.9.0リリース：質問飛ぶバグ修正、検索待ち表示追加、スポット表取り込み |
-| [masaki-risa-site](repos/masaki-risa-site/) 🔒 | 個人サイト向けの予約システムを旧Perl CGIからPHP 8.3とSQLiteで作り直し、WordPressと統合したリポジトリ。 | 2026-12-23 | 2026-12-02 デプロイスクリプトを追加 |
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-23 | 2026-12-07 OLLAMA_MODEL が無い場合のフォールバックモデル選択を追加 |
 | [sim-manager](repos/sim-manager/) 🔒 | MNP管理.xlsxのSIM契約・割賦管理をWebアプリ化し、契約一覧や名義×回線系統の集計、最短解約日などを確認・編集できるようにする。 | 2026-12-20 | 2026-12-20 favicon追加、再配備時の80番の古いIP参照とquadlet HealthCmdの%%修正 |
 | [resume](repos/resume/) 🌐 | YAMLで管理した職務経歴から静的サイトを自動生成し、GitHub Pagesで公開する。 | 2026-12-16 | 2026-12-16 水力発電2次開発の期間表示を継続中に変更し、毎月再ビルドのスケジュールを追加 |
 | [local-llm-stack](repos/local-llm-stack/) 🔒 | mac-mini上でpodmanによりSearXNGとOpen WebUIを常駐させ、ローカルLLM(Ollama)のウェブ検索基盤とチャットUIを提供する。 | 2026-12-14 | 2026-12-14 start.sh に外付けディスクマウント待ちと失敗時通知を追加 |
