@@ -31,7 +31,6 @@ class IndexEntry:
     merged: str
     public: bool
     archived: bool
-    screenshot: str | None = None
 
 
 @dataclass(frozen=True)
@@ -96,8 +95,7 @@ class Renderer:
     def index(self, owner: str, entries: list[IndexEntry], generated_at: datetime) -> str:
         return self._env.get_template("index.md.j2").render(
             owner=owner,
-            entries=entries, gallery=[e for e in entries if e.screenshot],
-            generated_at=generated_at.strftime("%Y-%m-%d %H:%M"), count=len(entries)
+            entries=entries, generated_at=generated_at.strftime("%Y-%m-%d %H:%M"), count=len(entries)
         )
 
     def repo_page(self, page: RepoPage) -> str:

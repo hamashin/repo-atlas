@@ -255,17 +255,16 @@ class Pipeline:
             report.added.append(repo.name)
         return IndexEntry(
             name=repo.name, summary=analysis["summary"], updated=page.updated, merged=merge_line,
-            public=page.public, archived=repo.archived, screenshot=screenshot,
+            public=page.public, archived=repo.archived,
         )
 
-    def _cached_entry(self, repo: RepoMeta, screenshot: str | None) -> IndexEntry | None:
+    def _cached_entry(self, repo: RepoMeta) -> IndexEntry | None:
         prev = self.store.get(repo.name)
         if prev is None or prev.analysis is None:
             return None
         return IndexEntry(
             name=repo.name, summary=prev.analysis["summary"], updated=self._date(repo.pushed_at),
             merged=prev.last_merged_line or "なし", public=not repo.private, archived=repo.archived,
-            screenshot=screenshot,
         )
 
     def _notice_missing_screenshots(self, visible: list[RepoMeta], shots: dict[str, str], report: RunReport) -> None:
@@ -344,13 +343,13 @@ class Pipeline:
             except BlockedError as exc:
                 self._log.warning("公開見送り: %s (%s)", repo.name, exc)
                 report.blocked.append((repo.name, str(exc)))
-                cached = self._cached_entry(repo, shots.get(repo.name))
+                cached = self._cached_entry(repo)
                 if cached and not self.sanitizer.scan(cached.summary + cached.merged, repo.name):
                     entries.append(cached)
             except Exception as exc:  # 1 件の失敗で全体を止めない
                 self._log.exception("処理失敗: %s", repo.name)
                 report.errors.append((repo.name, type(exc).__name__))
-                cached = self._cached_entry(repo, shots.get(repo.name))
+                cached = self._cached_entry(repo)
                 if cached:
                     entries.append(cached)
 
