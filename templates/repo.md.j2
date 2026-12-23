@@ -5,6 +5,12 @@
 ## 概要
 
 {{ page.summary|text }}
+{% if page.screenshot %}
+
+## 画面イメージ
+
+![{{ page.name }} の画面](../../{{ page.screenshot }})
+{% endif %}
 {% if page.level == "full" %}
 {% if page.features %}
 

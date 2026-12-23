@@ -118,6 +118,16 @@ class StateStore:
                 (name, _now(), 0 if ok else 1, ok),
             )
 
+    def screenshot_noticed(self) -> set[str]:
+        return {r["name"] for r in self._conn.execute("SELECT name FROM screenshot_notices")}
+
+    def record_screenshot_notice(self, names: list[str]) -> None:
+        with self._conn:
+            self._conn.executemany(
+                "INSERT OR IGNORE INTO screenshot_notices (name, notified_at) VALUES (?, ?)",
+                [(n, _now()) for n in names],
+            )
+
     def start_run(self) -> int:
         with self._conn:
             cur = self._conn.execute("INSERT INTO runs (started_at) VALUES (?)", (_now(),))

@@ -208,3 +208,50 @@ def test_model_switch_is_notified(tmp_path, remote):
     llm.switch_note = ":warning: OLLAMA_MODEL の old が Ollama にないため new で解析しました。"
     report = _pipeline(_settings(tmp_path, remote), FakeGitHub([_meta("tool-a", 1)]), llm).run()
     assert llm.switch_note in report.notes and report.needs_notice()
+
+
+def _add_screenshot(tmp_path, *names):
+    seed = tmp_path / "seed"
+    (seed / "screenshots").mkdir(exist_ok=True)
+    for name in names:
+        (seed / "screenshots" / f"{name}.png").write_bytes(b"\x89PNG")
+    git = ["git", "-c", "user.name=t", "-c", "user.email=t@example.com", "-C", str(seed)]
+    subprocess.run([*git, "pull", "-q", "--rebase", "origin", "main"], check=True)
+    subprocess.run([*git, "add", "."], check=True)
+    subprocess.run([*git, "commit", "-q", "-m", "shots"], check=True)
+    subprocess.run([*git, "push", "-q", "origin", "HEAD:main"], check=True)
+
+
+def test_screenshot_is_embedded_and_kept(tmp_path, remote):
+    gh = FakeGitHub([_meta("web-a", 1), _meta("tool-b", 2), _meta("secret-repo", 3)])
+    _add_screenshot(tmp_path, "web-a", "secret-repo")
+    _pipeline(_settings(tmp_path, remote), gh, FakeLLM()).run()
+    assert "](../../screenshots/web-a.png)" in _remote_file(remote, "repos/web-a/README.md")
+    assert "画面イメージ" not in _remote_file(remote, "repos/tool-b/README.md")
+    index = _remote_file(remote, "README.md")
+    assert 'src="screenshots/web-a.png"' in index
+    assert "secret-repo" not in index
+
+
+def test_screenshot_added_later_needs_no_reanalysis(tmp_path, remote):
+    gh = FakeGitHub([_meta("web-a", 1)])
+    _pipeline(_settings(tmp_path, remote), gh, FakeLLM()).run()
+    _add_screenshot(tmp_path, "web-a")
+    llm = FakeLLM()
+    report = _pipeline(_settings(tmp_path, remote), gh, llm).run()
+    assert llm.analyzed == [] and report.pushed
+    assert "screenshots/web-a.png" in _remote_file(remote, "repos/web-a/README.md")
+
+
+def test_missing_screenshot_is_notified_once(tmp_path, remote):
+    class WebLLM(FakeLLM):
+        def analyze(self, name, *args, **kwargs):
+            return {**super().analyze(name, *args, **kwargs), "web_ui": name.startswith("web-")}
+
+    gh = FakeGitHub([_meta("web-a", 1), _meta("web-b", 2), _meta("tool-c", 3)])
+    _add_screenshot(tmp_path, "web-a")
+    report = _pipeline(_settings(tmp_path, remote), gh, WebLLM()).run()
+    note = next(n for n in report.notes if "スクリーンショット" in n)
+    assert "web-b" in note and "web-a" not in note and "tool-c" not in note
+    again = _pipeline(_settings(tmp_path, remote), gh, WebLLM()).run()
+    assert not any("スクリーンショット" in n for n in again.notes)

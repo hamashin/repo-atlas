@@ -169,7 +169,9 @@ class Pipeline:
         return self.llm.analyze(repo.name, self.sanitizer.mask(repo.description), prompt, timeout=budget.remaining())
 
     # ---- リポジトリ 1 件 ----
-    def _process(self, repo: RepoMeta, level: str, budget: Budget, report: RunReport) -> IndexEntry:
+    def _process(
+        self, repo: RepoMeta, level: str, budget: Budget, report: RunReport, screenshot: str | None
+    ) -> IndexEntry:
         prev = self.store.get(repo.name)
         head = self.github.head_sha(repo)
         if repo.full_name.lower() == self.s.atlas_repo.lower():
@@ -218,6 +220,7 @@ class Pipeline:
             html_url=None if repo.private else repo.html_url,
             public=not repo.private,
             archived=repo.archived,
+            screenshot=screenshot,
         )
         svg = self.renderer.diagram_svg(analysis) if level == "full" else None
         if svg:
@@ -252,17 +255,35 @@ class Pipeline:
             report.added.append(repo.name)
         return IndexEntry(
             name=repo.name, summary=analysis["summary"], updated=page.updated, merged=merge_line,
-            public=page.public, archived=repo.archived,
+            public=page.public, archived=repo.archived, screenshot=screenshot,
         )
 
-    def _cached_entry(self, repo: RepoMeta) -> IndexEntry | None:
+    def _cached_entry(self, repo: RepoMeta, screenshot: str | None) -> IndexEntry | None:
         prev = self.store.get(repo.name)
         if prev is None or prev.analysis is None:
             return None
         return IndexEntry(
             name=repo.name, summary=prev.analysis["summary"], updated=self._date(repo.pushed_at),
             merged=prev.last_merged_line or "なし", public=not repo.private, archived=repo.archived,
+            screenshot=screenshot,
         )
+
+    def _notice_missing_screenshots(self, visible: list[RepoMeta], shots: dict[str, str], report: RunReport) -> None:
+        """画面を持つのに画像が無いリポジトリを、1 件につき 1 回だけ知らせる。"""
+        noticed = self.store.screenshot_noticed()
+        missing = []
+        for repo in visible:
+            if repo.name in shots or repo.name in noticed:
+                continue
+            state = self.store.get(repo.name)
+            if state and state.analysis and state.analysis.get("web_ui"):
+                missing.append(repo.name)
+        if missing:
+            report.notes.append(
+                f"スクリーンショットの無い Web サービス: {', '.join(missing)}"
+                f" (screenshots/<リポジトリ名>.png を PR で追加すると掲載します)"
+            )
+            self.store.record_screenshot_notice(missing)
 
     def _gitleaks_published(self) -> list[Finding]:
         """公開対象 (README.md と repos/) のコピーだけを gitleaks で検査する。"""
@@ -313,22 +334,23 @@ class Pipeline:
             self._log.warning(switched)
             report.notes.append(switched)
 
+        shots = self.workspace.screenshots()
         entries = []
         for i, repo in enumerate(order, 1):
             level = levels.get(repo.name, self.s.default_level)
             self._log.info("[%d/%d] %s (%s)", i, len(order), repo.name, level)
             try:
-                entries.append(self._process(repo, level, budget, report))
+                entries.append(self._process(repo, level, budget, report, shots.get(repo.name)))
             except BlockedError as exc:
                 self._log.warning("公開見送り: %s (%s)", repo.name, exc)
                 report.blocked.append((repo.name, str(exc)))
-                cached = self._cached_entry(repo)
+                cached = self._cached_entry(repo, shots.get(repo.name))
                 if cached and not self.sanitizer.scan(cached.summary + cached.merged, repo.name):
                     entries.append(cached)
             except Exception as exc:  # 1 件の失敗で全体を止めない
                 self._log.exception("処理失敗: %s", repo.name)
                 report.errors.append((repo.name, type(exc).__name__))
-                cached = self._cached_entry(repo)
+                cached = self._cached_entry(repo, shots.get(repo.name))
                 if cached:
                     entries.append(cached)
 
@@ -344,6 +366,8 @@ class Pipeline:
             report.removed.append(name)
             if name not in existing_names:
                 self.store.delete(name)
+
+        self._notice_missing_screenshots(visible, shots, report)
 
         rank = {r.name: i for i, r in enumerate(visible)}
         entries.sort(key=lambda e: rank[e.name])

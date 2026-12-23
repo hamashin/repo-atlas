@@ -14,6 +14,7 @@ ANALYSIS_SCHEMA = {
     "type": "object",
     "properties": {
         "summary": {"type": "string"},
+        "web_ui": {"type": "boolean"},
         "features": {"type": "array", "items": {"type": "string"}},
         "tech_stack": {"type": "array", "items": {"type": "string"}},
         "components": {
@@ -41,7 +42,7 @@ ANALYSIS_SCHEMA = {
             },
         },
     },
-    "required": ["summary", "features", "tech_stack", "components", "relations"],
+    "required": ["summary", "web_ui", "features", "tech_stack", "components", "relations"],
 }
 
 MERGE_SCHEMA = {
@@ -89,6 +90,7 @@ def normalize_analysis(raw: dict) -> dict:
             break
     return {
         "summary": _clip(raw.get("summary"), 200),
+        "web_ui": raw.get("web_ui") is True,
         "features": [_clip(f, 100) for f in (raw.get("features") or []) if str(f).strip()][:8],
         "tech_stack": [_clip(t, 40) for t in (raw.get("tech_stack") or []) if str(t).strip()][:12],
         "components": components,
