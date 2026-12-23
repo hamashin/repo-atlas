@@ -6,6 +6,10 @@
 
 Claude Code による開発セッションのログを Markdown 形式で保存し、静的サイトジェネレーターで検索可能な日記サイトとして公開するリポジトリです。
 
+## 画面イメージ
+
+![claude-diary-pages の画面](../../screenshots/claude-diary-pages.png)
+
 ## 更新情報
 
 - 最終更新日: 2026-09-29

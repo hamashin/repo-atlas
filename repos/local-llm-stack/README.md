@@ -6,6 +6,10 @@
 
 mac-mini上でpodmanによりSearXNGとOpen WebUIを常駐させ、ローカルLLM(Ollama)のウェブ検索基盤とチャットUIを提供する。
 
+## 画面イメージ
+
+![local-llm-stack の画面](../../screenshots/local-llm-stack.png)
+
 ## 更新情報
 
 - 最終更新日: 2026-12-14

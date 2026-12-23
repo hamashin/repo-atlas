@@ -6,6 +6,10 @@
 
 スマートプラグとサーバーの電力データを収集し、Home Assistant経由でPrometheusに蓄積して電気代を可視化する。
 
+## 画面イメージ
+
+![homelab-energy の画面](../../screenshots/homelab-energy.png)
+
 ## 更新情報
 
 - 最終更新日: 2026-11-19

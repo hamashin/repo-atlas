@@ -6,6 +6,10 @@
 
 IT導入相談の自己紹介資料をWeb・文書・パワポで生成する。
 
+## 画面イメージ
+
+![it-consult-profile の画面](../../screenshots/it-consult-profile.png)
+
 ## 更新情報
 
 - 最終更新日: 2026-12-11

@@ -6,6 +6,10 @@
 
 YAMLで管理した職務経歴から静的サイトを自動生成し、GitHub Pagesで公開する。
 
+## 画面イメージ
+
+![resume の画面](../../screenshots/resume.png)
+
 ## 更新情報
 
 - 最終更新日: 2026-12-16
