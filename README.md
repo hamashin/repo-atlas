@@ -16,16 +16,21 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-33 件 (最終生成: 2026-12-24 08:51 JST)
+35 件 (最終生成: 2026-12-25 08:13 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-24 | 2026-12-24 トップREADMEから画面イメージを外し、各リポジトリページに限定 |
+| [home-portal](repos/home-portal/) 🔒 | 家庭内LANで開く家族向けポータル。天気・交通・カメラ・サーバー稼働を1枚の画面に集約する。 | 2026-12-25 | 2026-12-25 EXTRA_LINKS を追加し、よく使うページを .env に設定できるようにした |
+| [homelab-teleport](repos/homelab-teleport/) 🔒 | 自宅ラボの SSH を Teleport の短命証明書に置き換え、長期の固定鍵を廃止する。 | 2026-12-25 | 2026-12-25 Teleport を 18.11.10 に上げ、手順書と更新履歴を追記 |
+| [netmap](repos/netmap/) 🔒 | LAN 内の機器を SSH / Proxmox / SNMP / ARP スキャンで自動収集し、ネットワーク構成図 (SVG) と機器一覧 (Markdown) を定期的に生成・公開するツール。 | 2026-12-25 | 2026-12-25 Teleport サーバを 18.11.10 に上げ、CT の .env と quadlet を書き換えて再起動、bot の証明書更新を確認 |
+| [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートや IDS/SIEM 検知を契機に、SSH で自動調査しローカル LLM で原因分析、Slack のスタンプ承認で復旧操作を行う障害対応自動化システム。 | 2026-12-25 | 2026-12-25 Teleport サーバを 18.11.10 に上げ、VM の .env と quadlet を書き換えて再起動、bot の証明書の更新を確認済み |
+| [homelab-energy](repos/homelab-energy/) 🔒 | 自宅の電力計データを Home Assistant に集め、Prometheus と Grafana で電気代を可視化する。 | 2026-12-25 | 2026-12-25 Home Assistant を 2026.12.3 に上げ、CT 121 の HA_IMAGE と quadlet の Image を更新 |
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。 | 2026-12-25 | 2026-12-25 memory: 2026-12-25 03:17:07 (6 ファイル) |
 | [choukan-infra](repos/choukan-infra/) 🔒 | 自宅ラボ向けの私用新聞を毎朝6時に自動発行するインフラ。 | 2026-12-24 | 2026-12-23 段の実行中判定と install.sh の細部を修正 |
-| [l04c-cm7](repos/l04c-cm7/) 🌐 | Optimus chat L-04C CFW | 2026-12-24 | なし |
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。 | 2026-12-24 | 2026-12-24 memory: 2026-12-24 03:17:03 (4 ファイル) |
-| [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートを契機に SSH で障害調査し、ローカル LLM で原因分析、Slack スタンプ承認で復旧する自動運用システム。 | 2026-12-23 | 2026-12-23 朝刊インフラ向けに読み取り専用のGET /api/v1/eventsを追加 |
-| [home-portal](repos/home-portal/) 🔒 | 家の中だけで使う家族向けポータル。天気・交通・カメラ・サーバー状況を1枚の画面に集約する。 | 2026-12-23 | 2026-12-23 ポータルに朝刊インフラへのタブとよく使うページへのリンクを追加 |
+| [l04c-web](repos/l04c-web/) 🔒 | L-04C(Android 2.3)でHTTPS画面を使うための中継と専用アプリ。 | 2026-12-24 | 2026-12-24 ログイン画面で最初から Authenticator App を選ぶ |
+| [l04c-cm7](repos/l04c-cm7/) 🌐 | 2011年発売の docomo L-04C を CyanogenMod 7（Android 2.3.7）で再利用するためのROMと手順。電話・SMS・GPS を外し、Wi-Fi と SSH が使える小型端末として使う。 | 2026-12-24 | 2026-12-24 READMEにUSBドライバーと端末側ドライバーの入手先・ファイル名を追加 |
+| [kindle-panel](repos/kindle-panel/) 🔒 | Kindle Fire 7 を Home Assistant の壁掛けパネルにするための adb 設定スクリプト。 | 2026-12-24 | 2026-12-24 使わなくなった削除リストを外す |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-24 | 2026-12-24 トップREADMEから画面イメージを外し、各リポジトリページに限定 |
 | [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボのログを Wazuh で一元管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-23 | 2026-12-23 news_ro ユーザーを .env で管理し恒久化 |
 | [touring-app](repos/touring-app/) 🔒 | 出発地・時間・行き方・天気からツーリングの行き先候補を出し、行程と天気をつけ、Google マップで開ける Web アプリ。 | 2026-12-23 | 2026-12-18 v1.9.0リリース：質問飛ぶバグ修正、検索待ち表示追加、スポット表取り込み |
 | [sim-manager](repos/sim-manager/) 🔒 | MNP管理.xlsxのSIM契約・割賦管理をWebアプリ化し、契約一覧や名義×回線系統の集計、最短解約日などを確認・編集できるようにする。 | 2026-12-20 | 2026-12-20 favicon追加、再配備時の80番の古いIP参照とquadlet HealthCmdの%%修正 |
@@ -36,12 +41,9 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 | [iptvrec](repos/iptvrec/) 🔒 | M3UリストからIPTVをブラウザで視聴・録画し、EPG連携でスケジュール管理するWebアプリ。 | 2026-12-07 | 2026-03-05 READMEに画像付き操作マニュアルを追加 |
 | [home-netmap](repos/home-netmap/) 🔒 | 自宅LANのネットワーク構成図と機器一覧を自動生成し、VM/CTやホストの稼働状態・接続関係を可視化する。 | 2026-12-06 | 2026-12-06 netmap: 構成変更を検出 |
 | [homelab-vault](repos/homelab-vault/) 🔒 | 自宅環境のパスワード管理と、AIエージェントが秘密情報を見ずに利用するための仲介基盤を提供する。 | 2026-12-02 | 2026-12-02 承認ダイアログを廃止し、Slack に操作記録を送信する機能を追加 |
-| [homelab-energy](repos/homelab-energy/) 🔒 | スマートプラグとサーバーの電力データを収集し、Home Assistant経由でPrometheusに蓄積して電気代を可視化する。 | 2026-11-19 | 2026-11-19 ダッシュボードパネルの名称を統一し、再実行時の位置・サイズ・タイトルの保持機能を追加 |
 | [stackchan-zundamon](repos/stackchan-zundamon/) 🔒 | PrometheusアラートやSlack投稿、気象・地震情報をM5Stack機器でVOICEVOX音声として読み上げるシステム。 | 2026-11-15 | 2026-11-15 voicevoxのヘルスチェックをbashの/dev/tcpに修正 |
-| [homelab-teleport](repos/homelab-teleport/) 🔒 | 自宅環境のSSH接続をTeleportの短命証明書認証に置き換え、固定鍵のリスクを低減する。 | 2026-11-11 | 2026-10-19 バージョンを20261019155240に更新 |
 | [camrec](repos/camrec/) 🔒 | 監視カメラの映像をブラウザでリアルタイム表示し、指定カメラの録画データをNASへ自動保存するシステム。 | 2026-11-11 | 2026-06-22 RTSPリレーのハング防止にタイムアウトを追加 |
 | [home-heartbeat](repos/home-heartbeat/) 🔒 | 自宅サーバの死活監視を、外部サービスへの定期送信のみで実現する。受信ポートを開けずにダウンを検知できる。 | 2026-10-20 | 2026-10-20 Healthchecks.io による push 型死活監視機能を追加 |
-| [netmap](repos/netmap/) 🔒 | LAN内の機器情報をSSH・SNMP等で自動収集し、構成図と機器一覧を定期生成するツール。 | 2026-10-19 | 2026-10-19 tbot を 18.11.4 に更新 |
 | [catchall-mail-notifier](repos/catchall-mail-notifier/) 🔒 | 独自ドメイン宛のメールを事前設定なしで受信し、Slack通知や管理者への転送を自動化するCloudflare Email Workerです。 | 2026-10-14 | 2026-10-14 catch-all 受信と Slack 通知を行う Worker を追加 |
 | [ascon_at08](repos/ascon_at08/) 🔒 | ASCON AT-08 タブレットで Ubuntu を安定動作させるためのブートローダ置換と画面表示修正スクリプト集。 | 2026-10-12 | 2026-10-06 セットアップ手順の記録を追加 |
 | [claude-diary-pages](repos/claude-diary-pages/) 🔒 | Claude Code による開発セッションのログを Markdown 形式で保存し、静的サイトジェネレーターで検索可能な日記サイトとして公開するリポジトリです。 | 2026-09-29 | 2026-09-29 2026-09-29 の日記を追加 |

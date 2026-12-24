@@ -4,12 +4,12 @@
 
 ## 概要
 
-Optimus chat L-04C CFW
+2011年発売の docomo L-04C を CyanogenMod 7（Android 2.3.7）で再利用するためのROMと手順。電話・SMS・GPS を外し、Wi-Fi と SSH が使える小型端末として使う。
 
 ## 更新情報
 
 - 最終更新日: 2026-12-24
-- 最後にマージされた改修: なし
+- 最後にマージされた改修: 2026-12-24 READMEにUSBドライバーと端末側ドライバーの入手先・ファイル名を追加
 - GitHub: https://github.com/hamashin/l04c-cm7
 
 ---
