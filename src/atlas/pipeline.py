@@ -168,6 +168,16 @@ class Pipeline:
         self._log.info("%s: Ollama で解析中 (入力 %d 文字、上限 %d 秒)", repo.name, len(prompt), budget.remaining())
         return self.llm.analyze(repo.name, self.sanitizer.mask(repo.description), prompt, timeout=budget.remaining())
 
+    def _diagram(self, analysis: dict, level: str, screenshot: str | None) -> str | None:
+        """仕組みの図。summary では画像の代わりとして、画像が無いときだけ描く。"""
+        if level != "full" and (level != "summary" or screenshot):
+            return None
+        masked = {
+            key: [{**item, "label": self.sanitizer.mask(item["label"])} for item in analysis.get(key, [])]
+            for key in ("components", "relations")
+        }
+        return self.renderer.diagram_svg(masked)
+
     # ---- リポジトリ 1 件 ----
     def _process(
         self, repo: RepoMeta, level: str, budget: Budget, report: RunReport, screenshot: str | None
@@ -222,7 +232,7 @@ class Pipeline:
             archived=repo.archived,
             screenshot=screenshot,
         )
-        svg = self.renderer.diagram_svg(analysis) if level == "full" else None
+        svg = self._diagram(analysis, level, screenshot)
         if svg:
             page = replace(page, has_diagram=True)
         markdown = self.renderer.repo_page(page)
@@ -333,7 +343,9 @@ class Pipeline:
             self._log.warning(switched)
             report.notes.append(switched)
 
-        shots = self.workspace.screenshots()
+        # text は概要文だけを載せるので、画像も使わず、画像が無いことも知らせない
+        text_only = {r.name for r in visible if levels.get(r.name, self.s.default_level) == "text"}
+        shots = {name: path for name, path in self.workspace.screenshots().items() if name not in text_only}
         entries = []
         for i, repo in enumerate(order, 1):
             level = levels.get(repo.name, self.s.default_level)
@@ -366,7 +378,7 @@ class Pipeline:
             if name not in existing_names:
                 self.store.delete(name)
 
-        self._notice_missing_screenshots(visible, shots, report)
+        self._notice_missing_screenshots([r for r in visible if r.name not in text_only], shots, report)
 
         rank = {r.name: i for i, r in enumerate(visible)}
         entries.sort(key=lambda e: rank[e.name])

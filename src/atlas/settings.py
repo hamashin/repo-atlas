@@ -7,7 +7,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Mapping
 
-LEVELS = ("full", "summary", "hidden")
+LEVELS = ("full", "summary", "text", "hidden")
 
 
 class SettingsError(Exception):

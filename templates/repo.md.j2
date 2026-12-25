@@ -11,6 +11,12 @@
 
 ![{{ page.name }} の画面](../../{{ page.screenshot }})
 {% endif %}
+{% if page.has_diagram %}
+
+## 仕組み
+
+![{{ page.name }} の仕組み](architecture.svg)
+{% endif %}
 {% if page.level == "full" %}
 {% if page.features %}
 
@@ -25,12 +31,6 @@
 ## 技術スタック
 
 {{ page.tech_stack|map("text")|join(" / ") }}
-{% endif %}
-{% if page.has_diagram %}
-
-## 構成図
-
-![{{ page.name }} の構成図](architecture.svg)
 {% endif %}
 {% endif %}
 
