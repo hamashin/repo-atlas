@@ -16,23 +16,24 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-35 件 (最終生成: 2026-12-25 10:28 JST)
+36 件 (最終生成: 2026-12-26 08:11 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-25 | 2026-12-25 画像の無いリポジトリに仕組み図を追加 |
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐためのリポジトリ。 | 2026-12-26 | 2026-12-26 memory: 2026-12-26 03:17:07 (8 ファイル) |
+| [l04c-linux](repos/l04c-linux/) 🔒 | docomo L-04C の中で Linux を動かし、ブラウザー・Teleport・Tailscale を使うための一式。 | 2026-12-25 | 2026-12-25 L-04C で Linux を動かす一式を追加 |
+| [l04c-web](repos/l04c-web/) 🔒 | L-04C(Android 2.3)でHTTPS画面を使うための中継と専用アプリ。 | 2026-12-25 | 2026-12-25 Tailscale 対応を追加 |
+| [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-25 | 2026-12-25 廃止したホストをインベントリから削除 |
+| [homelab-teleport](repos/homelab-teleport/) 🔒 | 自宅ラボの SSH を Teleport の短命証明書に置き換え、固定鍵を廃止する。 | 2026-12-25 | 2026-12-25 Teleport を 19.1.0 に上げ、クライアントの自動更新を有効化 |
+| [netmap](repos/netmap/) 🔒 | LAN内の機器をSSH・Proxmox・SNMP・ARPスキャンで自動収集し、ネットワーク構成図(SVG)と機器一覧(Markdown)を定期的に生成・公開するツール。 | 2026-12-25 | 2026-12-25 tbot を 19.1.0 に上げ、bound_keypair の参加し直し手順を追記 |
+| [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートを契機に SSH で障害調査し、ローカル LLM で原因分析して Slack に報告、スタンプ承認で復旧する仕組み。 | 2026-12-25 | 2026-12-25 tbot を 19.1.0 に上げ、Teleport サーバとの整合性を保つ |
+| [touring-app](repos/touring-app/) 🔒 | 出発地・時間・行き方・天気からツーリングの行き先候補を出し、行程と天気をつけて Google マップで開ける Web アプリ。 | 2026-12-25 | 2026-12-25 v1.11.0リリース：仲間に予定を渡す機能とcompose.yamlの重複キー修正 |
 | [choukan-infra](repos/choukan-infra/) 🔒 | 自宅ラボ向けの私用新聞を毎朝6時に自動発行するインフラ。 | 2026-12-25 | 2026-12-23 段の実行中判定と install.sh の細部を修正 |
-| [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-25 | 2026-12-25 Wazuh エージェントを未導入 11 台に追加導入 |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-25 | 2026-12-25 画像の無いリポジトリに仕組み図を追加 |
 | [home-portal](repos/home-portal/) 🔒 | 家庭内LANで開く家族向けポータル。天気・交通・カメラ・サーバー稼働を1枚の画面に集約する。 | 2026-12-25 | 2026-12-25 EXTRA_LINKS を追加し、よく使うページを .env に設定できるようにした |
-| [homelab-teleport](repos/homelab-teleport/) 🔒 | 自宅ラボの SSH を Teleport の短命証明書に置き換え、長期の固定鍵を廃止する。 | 2026-12-25 | 2026-12-25 Teleport を 18.11.10 に上げ、手順書と更新履歴を追記 |
-| [netmap](repos/netmap/) 🔒 | LAN 内の機器を SSH / Proxmox / SNMP / ARP スキャンで自動収集し、ネットワーク構成図 (SVG) と機器一覧 (Markdown) を定期的に生成・公開するツール。 | 2026-12-25 | 2026-12-25 Teleport サーバを 18.11.10 に上げ、CT の .env と quadlet を書き換えて再起動、bot の証明書更新を確認 |
-| [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートや IDS/SIEM 検知を契機に、SSH で自動調査しローカル LLM で原因分析、Slack のスタンプ承認で復旧操作を行う障害対応自動化システム。 | 2026-12-25 | 2026-12-25 Teleport サーバを 18.11.10 に上げ、VM の .env と quadlet を書き換えて再起動、bot の証明書の更新を確認済み |
 | [homelab-energy](repos/homelab-energy/) 🔒 | 自宅の電力計データを Home Assistant に集め、Prometheus と Grafana で電気代を可視化する。 | 2026-12-25 | 2026-12-25 Home Assistant を 2026.12.3 に上げ、CT 121 の HA_IMAGE と quadlet の Image を更新 |
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。 | 2026-12-25 | 2026-12-25 memory: 2026-12-25 03:17:07 (6 ファイル) |
-| [l04c-web](repos/l04c-web/) 🔒 | L-04C(Android 2.3)でHTTPS画面を使うための中継と専用アプリ。 | 2026-12-24 | 2026-12-24 ログイン画面で最初から Authenticator App を選ぶ |
 | [l04c-cm7](repos/l04c-cm7/) 🌐 | 2011年発売の docomo L-04C を CyanogenMod 7（Android 2.3.7）で再利用するためのROMと手順。電話・SMS・GPS を外し、Wi-Fi と SSH が使える小型端末として使う。 | 2026-12-24 | 2026-12-24 READMEにUSBドライバーと端末側ドライバーの入手先・ファイル名を追加 |
 | [kindle-panel](repos/kindle-panel/) 🔒 | Kindle Fire 7 を Home Assistant の壁掛けパネルにするための adb 設定スクリプト。 | 2026-12-24 | 2026-12-24 使わなくなった削除リストを外す |
-| [touring-app](repos/touring-app/) 🔒 | 出発地・時間・行き方・天気からツーリングの行き先候補を出し、行程と天気をつけ、Google マップで開ける Web アプリ。 | 2026-12-23 | 2026-12-18 v1.9.0リリース：質問飛ぶバグ修正、検索待ち表示追加、スポット表取り込み |
 | [sim-manager](repos/sim-manager/) 🔒 | MNP管理.xlsxのSIM契約・割賦管理をWebアプリ化し、契約一覧や名義×回線系統の集計、最短解約日などを確認・編集できるようにする。 | 2026-12-20 | 2026-12-20 favicon追加、再配備時の80番の古いIP参照とquadlet HealthCmdの%%修正 |
 | [resume](repos/resume/) 🌐 | YAMLで管理した職務経歴から静的サイトを自動生成し、GitHub Pagesで公開する。 | 2026-12-16 | 2026-12-16 水力発電2次開発の期間表示を継続中に変更し、毎月再ビルドのスケジュールを追加 |
 | [local-llm-stack](repos/local-llm-stack/) 🔒 | mac-mini上でpodmanによりSearXNGとOpen WebUIを常駐させ、ローカルLLM(Ollama)のウェブ検索基盤とチャットUIを提供する。 | 2026-12-14 | 2026-12-14 start.sh に外付けディスクマウント待ちと失敗時通知を追加 |
