@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 from dataclasses import dataclass
@@ -20,7 +21,11 @@ _SHAPES = {
     "device": ("box", "#fff8e1"),
     "library": ("note", "#f5f5f5"),
 }
-_FONT = "Noto Sans CJK JP"
+# 閲覧側に Noto が無いときもゴシック体で表示されるよう、総称名を添える
+_FONT = "Noto Sans CJK JP,sans-serif"
+# GitHub の本文幅に合わせて縮小されるので、これより広い図は文字が読めなくなる
+_MAX_WIDTH_PT = 950
+_WIDTH_RE = re.compile(r'<svg width="(\d+)pt"')
 
 
 @dataclass(frozen=True)
@@ -63,20 +68,27 @@ def _dot_str(value: str) -> str:
     return '"' + str(value).replace("\\", "\\\\").replace('"', '\\"').replace("\n", " ") + '"'
 
 
-def build_dot(analysis: dict) -> str:
+def build_dot(analysis: dict, rankdir: str = "LR") -> str:
     lines = [
         "digraph G {",
-        f'  graph [rankdir=LR, bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.7, fontname={_dot_str(_FONT)}];',
+        f'  graph [rankdir={rankdir}, bgcolor="white", pad=0.3, nodesep=0.5, ranksep=0.7, fontname={_dot_str(_FONT)}];',
         f'  node [style="filled,rounded", color="#5b6b7a", fontname={_dot_str(_FONT)}, fontsize=12];',
         f'  edge [color="#5b6b7a", fontname={_dot_str(_FONT)}, fontsize=10];',
     ]
+    # 元の ID は記号を _ に変えてあり、IP 等が入っていても検査に掛からない。SVG には連番だけを出す
+    ids = {c["id"]: f"n{i}" for i, c in enumerate(analysis.get("components", []), 1)}
     for c in analysis.get("components", []):
         shape, fill = _SHAPES.get(c["kind"], _SHAPES["service"])
-        lines.append(f'  {c["id"]} [label={_dot_str(c["label"])}, shape={shape}, fillcolor="{fill}"];')
+        lines.append(f'  {ids[c["id"]]} [label={_dot_str(c["label"])}, shape={shape}, fillcolor="{fill}"];')
     for r in analysis.get("relations", []):
-        lines.append(f'  {r["source"]} -> {r["target"]} [label={_dot_str(r["label"])}];')
+        lines.append(f'  {ids[r["source"]]} -> {ids[r["target"]]} [label={_dot_str(r["label"])}];')
     lines.append("}")
     return "\n".join(lines)
+
+
+def _svg_width(svg: str) -> int:
+    m = _WIDTH_RE.search(svg)
+    return int(m.group(1)) if m else 0
 
 
 class Renderer:
@@ -104,9 +116,14 @@ class Renderer:
     def diagram_svg(self, analysis: dict) -> str | None:
         if not analysis.get("components") or self._dot is None:
             return None
-        proc = subprocess.run(
-            [self._dot, "-Tsvg"], input=build_dot(analysis), capture_output=True, text=True, timeout=60
-        )
+        svg = self._draw(build_dot(analysis))
+        if _svg_width(svg) <= _MAX_WIDTH_PT:
+            return svg
+        vertical = self._draw(build_dot(analysis, "TB"))
+        return min(svg, vertical, key=_svg_width)
+
+    def _draw(self, dot: str) -> str:
+        proc = subprocess.run([self._dot, "-Tsvg"], input=dot, capture_output=True, text=True, timeout=60)
         if proc.returncode != 0:
             raise RuntimeError("Graphviz で構成図を描画できませんでした")
         return proc.stdout

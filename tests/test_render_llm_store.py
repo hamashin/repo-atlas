@@ -1,3 +1,4 @@
+import re
 from datetime import datetime
 from pathlib import Path
 
@@ -125,3 +126,21 @@ def test_ensure_model_switches_and_retries_on_404(monkeypatch, tmp_path):
     client = llm_mod.OllamaClient("http://o", "old:latest", 10, 1024, True, tmp_path)
     assert client.summarize_merge("r", "t", "b") == "ok"
     assert posted == ["old:latest", "new:latest"] and client.model == "new:latest"
+
+
+def test_wide_diagram_is_drawn_vertically():
+    def chain(n):
+        return {
+            "components": [{"id": f"c{i}", "label": f"長い名前の構成要素 {i}", "kind": "service"} for i in range(n)],
+            "relations": [{"source": f"c{i}", "target": f"c{i + 1}", "label": "処理を渡す"} for i in range(n - 1)],
+        }
+
+    def size(svg):
+        m = re.search(r'<svg width="(\d+)pt" height="(\d+)pt"', svg)
+        return int(m.group(1)), int(m.group(2))
+
+    renderer = Renderer(ROOT / "templates")
+    width, height = size(renderer.diagram_svg(chain(3)))
+    assert width > height
+    width, height = size(renderer.diagram_svg(chain(10)))
+    assert width < 950 and height > width

@@ -255,3 +255,64 @@ def test_missing_screenshot_is_notified_once(tmp_path, remote):
     assert "web-b" in note and "web-a" not in note and "tool-c" not in note
     again = _pipeline(_settings(tmp_path, remote), gh, WebLLM()).run()
     assert not any("スクリーンショット" in n for n in again.notes)
+
+
+def test_diagram_is_used_only_when_there_is_no_screenshot(tmp_path, remote):
+    gh = FakeGitHub([_meta("web-a", 1), _meta("tool-b", 2)])
+    settings = _settings(tmp_path, remote)
+    _add_screenshot(tmp_path, "web-a")
+    _pipeline(settings, gh, FakeLLM()).run()
+    assert "architecture.svg" not in _remote_file(remote, "repos/web-a/README.md")
+    assert _remote_file(remote, "repos/web-a/architecture.svg") == ""
+    assert "## 仕組み" in _remote_file(remote, "repos/tool-b/README.md")
+    assert "保存" in _remote_file(remote, "repos/tool-b/architecture.svg")
+
+    # 画像を追加すると図と置き換わる
+    _add_screenshot(tmp_path, "tool-b")
+    _pipeline(settings, gh, FakeLLM()).run()
+    page = _remote_file(remote, "repos/tool-b/README.md")
+    assert "画面イメージ" in page and "仕組み" not in page
+    assert _remote_file(remote, "repos/tool-b/architecture.svg") == ""
+
+
+def test_text_level_has_no_figure_and_no_notice(tmp_path, remote):
+    class WebLLM(FakeLLM):
+        def analyze(self, name, *args, **kwargs):
+            return {**super().analyze(name, *args, **kwargs), "web_ui": True}
+
+    settings = _settings(tmp_path, remote)
+    gh = FakeGitHub([_meta("vault", 1)])
+    _pipeline(settings, gh, FakeLLM()).run()
+    assert _remote_file(remote, "repos/vault/architecture.svg")
+
+    # 後から text に変えると図が消える
+    (tmp_path / "repos.yaml").write_text("repos:\n  vault: text\n  guard: text\n")
+    gh.repos.append(_meta("guard", 2))
+    gh.heads["guard"] = "sha-guard-1"
+    _add_screenshot(tmp_path, "guard")
+    report = _pipeline(settings, gh, WebLLM()).run()
+    for name in ("vault", "guard"):
+        page = _remote_file(remote, f"repos/{name}/README.md")
+        assert "便利な道具" in page and "![" not in page
+        assert _remote_file(remote, f"repos/{name}/architecture.svg") == ""
+    assert not any("スクリーンショット" in n for n in report.notes)
+
+
+def test_addresses_in_diagram_are_masked(tmp_path, remote):
+    class LeakyLLM(FakeLLM):
+        def analyze(self, name, *args, **kwargs):
+            return {
+                **super().analyze(name, *args, **kwargs),
+                "components": [
+                    {"id": "host_192_0_2_1", "label": "NAS 192.0.2.1", "kind": "device"},
+                    {"id": "aa_bb_cc_dd_ee_ff", "label": "端末 aa:bb:cc:dd:ee:ff", "kind": "device"},
+                ],
+                "relations": [{"source": "host_192_0_2_1", "target": "aa_bb_cc_dd_ee_ff", "label": "nas.home.lan へ"}],
+            }
+
+    report = _pipeline(_settings(tmp_path, remote), FakeGitHub([_meta("tool-b", 1)]), LeakyLLM()).run()
+    svg = _remote_file(remote, "repos/tool-b/architecture.svg")
+    assert not report.blocked
+    assert "[IP]" in svg and "[MAC]" in svg and "[HOST]" in svg
+    for raw in ("192.0.2.1", "192_0_2_1", "aa:bb", "aa_bb", "home.lan"):
+        assert raw not in svg
