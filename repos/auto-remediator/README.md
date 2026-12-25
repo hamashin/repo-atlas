@@ -6,6 +6,10 @@
 
 Prometheus アラートや IDS/SIEM 検知を契機に、SSH で自動調査しローカル LLM で原因分析、Slack のスタンプ承認で復旧操作を行う障害対応自動化システム。
 
+## 仕組み
+
+![auto-remediator の仕組み](architecture.svg)
+
 ## 更新情報
 
 - 最終更新日: 2026-12-25

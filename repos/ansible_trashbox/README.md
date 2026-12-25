@@ -6,6 +6,10 @@
 
 Raspberry PiやLinuxサーバーの初期設定、更新、監視エージェント導入をAnsibleで自動化するプレイブック集。
 
+## 仕組み
+
+![ansible_trashbox の仕組み](architecture.svg)
+
 ## 更新情報
 
 - 最終更新日: 2024-03-26

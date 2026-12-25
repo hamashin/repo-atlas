@@ -6,6 +6,10 @@
 
 Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐ。
 
+## 仕組み
+
+![claude-memory の仕組み](architecture.svg)
+
 ## 更新情報
 
 - 最終更新日: 2026-12-25
