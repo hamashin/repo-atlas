@@ -16,11 +16,13 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-36 件 (最終生成: 2026-12-26 08:11 JST)
+37 件 (最終生成: 2026-12-27 08:03 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐためのリポジトリ。 | 2026-12-26 | 2026-12-26 memory: 2026-12-26 03:17:07 (8 ファイル) |
+| [mimamori-button](repos/mimamori-button/) 🔒 | 離れて暮らす親がボタンを押すと親族のLINEに緊急連絡が届く見守りシステム。返答がなければ再通知し、返答を端末の画面に返す。 | 2026-12-27 | 2026-12-27 docs: 親族への電話呼び出しとLINE返答停止の設計書を追加 |
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密らしき文字列を検知したらコミットを止めて通知する。 | 2026-12-27 | 2026-12-27 memory: 2026-12-27 03:17:07 (2 ファイル) |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-26 | 2026-12-25 画像の無いリポジトリに仕組み図を追加 |
 | [l04c-linux](repos/l04c-linux/) 🔒 | docomo L-04C の中で Linux を動かし、ブラウザー・Teleport・Tailscale を使うための一式。 | 2026-12-25 | 2026-12-25 L-04C で Linux を動かす一式を追加 |
 | [l04c-web](repos/l04c-web/) 🔒 | L-04C(Android 2.3)でHTTPS画面を使うための中継と専用アプリ。 | 2026-12-25 | 2026-12-25 Tailscale 対応を追加 |
 | [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-25 | 2026-12-25 廃止したホストをインベントリから削除 |
@@ -29,7 +31,6 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 | [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートを契機に SSH で障害調査し、ローカル LLM で原因分析して Slack に報告、スタンプ承認で復旧する仕組み。 | 2026-12-25 | 2026-12-25 tbot を 19.1.0 に上げ、Teleport サーバとの整合性を保つ |
 | [touring-app](repos/touring-app/) 🔒 | 出発地・時間・行き方・天気からツーリングの行き先候補を出し、行程と天気をつけて Google マップで開ける Web アプリ。 | 2026-12-25 | 2026-12-25 v1.11.0リリース：仲間に予定を渡す機能とcompose.yamlの重複キー修正 |
 | [choukan-infra](repos/choukan-infra/) 🔒 | 自宅ラボ向けの私用新聞を毎朝6時に自動発行するインフラ。 | 2026-12-25 | 2026-12-23 段の実行中判定と install.sh の細部を修正 |
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-25 | 2026-12-25 画像の無いリポジトリに仕組み図を追加 |
 | [home-portal](repos/home-portal/) 🔒 | 家庭内LANで開く家族向けポータル。天気・交通・カメラ・サーバー稼働を1枚の画面に集約する。 | 2026-12-25 | 2026-12-25 EXTRA_LINKS を追加し、よく使うページを .env に設定できるようにした |
 | [homelab-energy](repos/homelab-energy/) 🔒 | 自宅の電力計データを Home Assistant に集め、Prometheus と Grafana で電気代を可視化する。 | 2026-12-25 | 2026-12-25 Home Assistant を 2026.12.3 に上げ、CT 121 の HA_IMAGE と quadlet の Image を更新 |
 | [l04c-cm7](repos/l04c-cm7/) 🌐 | 2011年発売の docomo L-04C を CyanogenMod 7（Android 2.3.7）で再利用するためのROMと手順。電話・SMS・GPS を外し、Wi-Fi と SSH が使える小型端末として使う。 | 2026-12-24 | 2026-12-24 READMEにUSBドライバーと端末側ドライバーの入手先・ファイル名を追加 |
