@@ -25,7 +25,7 @@ Python / podman / SQLite / Ollama / Jinja2 / Graphviz / gitleaks / Slack API / G
 
 ## 更新情報
 
-- 最終更新日: 2026-12-28
+- 最終更新日: 2026-12-29
 - 最後にマージされた改修: 2026-12-25 画像の無いリポジトリに仕組み図を追加
 - GitHub: https://github.com/hamashin/repo-atlas
 
