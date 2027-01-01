@@ -16,19 +16,20 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 
 ## リポジトリ一覧
 
-38 件 (最終生成: 2027-01-01 08:02 JST)
+38 件 (最終生成: 2027-01-02 08:06 JST)
 
 | リポジトリ | 概要 | 最終更新日 | 最後にマージされた改修 |
 |---|---|---|---|
-| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日バックアップし、秘密情報の混入を防ぐためのスクリプト群。 | 2027-01-01 | 2027-01-01 memory: 2027-01-01 03:17:06 の更新 |
-| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2026-12-31 | 2026-12-25 画像の無いリポジトリに仕組み図を追加 |
-| [mimamori-button](repos/mimamori-button/) 🌐 | 離れて暮らす親がボタンを押すと親族の LINE に緊急連絡が届く見守りシステム。返答がなければ再通知し、返答はボタン画面に表示する。 | 2026-12-30 | 2026-12-30 画面の一覧に管理画面を追加 |
-| [choukan-infra](repos/choukan-infra/) 🔒 | 自宅ラボ向けの私用新聞を毎朝6時に自動発行するインフラ。 | 2026-12-30 | 2026-12-23 段の実行中判定と install.sh の細部を修正 |
+| [claude-memory](repos/claude-memory/) 🔒 | Claude Code のメモリーを毎日自動でバックアップし、秘密情報の混入を防ぐためのリポジトリ。 | 2027-01-02 | 2027-01-02 memory: 2027-01-02 03:17:06 (5 ファイル) |
+| [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2027-01-01 | 2027-01-01 llm-web を Wazuh の監視対象に追加 |
+| [local-llm-stack](repos/local-llm-stack/) 🔒 | ローカル LLM (Ollama) を使うためのウェブ検索基盤 SearXNG とチャット UI Open WebUI を podman で構築・運用する。 | 2027-01-01 | 2027-01-01 SearXNG と Open WebUI を Proxmox CT へ移行 |
+| [home-portal](repos/home-portal/) 🔒 | 家庭内LANで家族が1枚の画面から天気・交通・カメラ・サーバー状況を確認できるポータル。 | 2027-01-01 | 2027-01-01 Open WebUI のリンク変更と SearXNG の追加 |
+| [mimamori-button](repos/mimamori-button/) 🌐 | 離れて暮らす親がボタンを押すと親族のLINEに緊急連絡が届く見守りシステム。返答がなければ再通知し、返答はボタン画面に表示する。 | 2027-01-01 | 2027-01-01 充電中の表示と紹介動画を追加 |
+| [choukan-infra](repos/choukan-infra/) 🔒 | 自宅ラボ向けの私用新聞を毎朝6時に自動発行するインフラ。 | 2027-01-01 | 2026-12-23 段の実行中判定と install.sh の細部を修正 |
+| [repo-atlas](repos/repo-atlas/) 🌐 | 非公開GitHubリポジトリのソースをローカルLLMで解析し、機密情報を除去した概要と構成図を毎日自動生成・公開する目録ツール。 | 2027-01-01 | 2026-12-25 画像の無いリポジトリに仕組み図を追加 |
 | [mac-mini-llm](repos/mac-mini-llm/) 🔒 | mac-mini の Ollama で動くローカル LLM のモデル更新・設定を自動化するスクリプト群。 | 2026-12-29 | 2026-12-06 固定の別名 local-llm:latest を追加し、モデル入れ替え時のクライアント設定変更を不要に |
-| [home-portal](repos/home-portal/) 🔒 | 家庭内LANで開く家族向けポータル。天気・交通・カメラ・サーバー稼働を1画面に集約する。 | 2026-12-27 | 2026-12-27 福岡都市高速の取得エラーを修正 |
 | [l04c-linux](repos/l04c-linux/) 🔒 | docomo L-04C の中で Linux を動かし、ブラウザー・Teleport・Tailscale を使うための一式。 | 2026-12-25 | 2026-12-25 L-04C で Linux を動かす一式を追加 |
 | [l04c-web](repos/l04c-web/) 🔒 | L-04C(Android 2.3)でHTTPS画面を使うための中継と専用アプリ。 | 2026-12-25 | 2026-12-25 Tailscale 対応を追加 |
-| [homelab-siem](repos/homelab-siem/) 🔒 | 自宅ラボ全体のログを Wazuh で統合管理し、危険な事象をローカル LLM で分析して Slack に通知する仕組み。 | 2026-12-25 | 2026-12-25 廃止したホストをインベントリから削除 |
 | [homelab-teleport](repos/homelab-teleport/) 🔒 | 自宅ラボの SSH を Teleport の短命証明書に置き換え、固定鍵を廃止する。 | 2026-12-25 | 2026-12-25 Teleport を 19.1.0 に上げ、クライアントの自動更新を有効化 |
 | [netmap](repos/netmap/) 🔒 | LAN内の機器をSSH・Proxmox・SNMP・ARPスキャンで自動収集し、ネットワーク構成図(SVG)と機器一覧(Markdown)を定期的に生成・公開するツール。 | 2026-12-25 | 2026-12-25 tbot を 19.1.0 に上げ、bound_keypair の参加し直し手順を追記 |
 | [auto-remediator](repos/auto-remediator/) 🔒 | Prometheus アラートを契機に SSH で障害調査し、ローカル LLM で原因分析して Slack に報告、スタンプ承認で復旧する仕組み。 | 2026-12-25 | 2026-12-25 tbot を 19.1.0 に上げ、Teleport サーバとの整合性を保つ |
@@ -38,7 +39,6 @@ hamashin の GitHub リポジトリ (大半は非公開) が、それぞれ何�
 | [kindle-panel](repos/kindle-panel/) 🔒 | Kindle Fire 7 を Home Assistant の壁掛けパネルにするための adb 設定スクリプト。 | 2026-12-24 | 2026-12-24 使わなくなった削除リストを外す |
 | [sim-manager](repos/sim-manager/) 🔒 | MNP管理.xlsxのSIM契約・割賦管理をWebアプリ化し、契約一覧や名義×回線系統の集計、最短解約日などを確認・編集できるようにする。 | 2026-12-20 | 2026-12-20 favicon追加、再配備時の80番の古いIP参照とquadlet HealthCmdの%%修正 |
 | [resume](repos/resume/) 🌐 | YAMLで管理した職務経歴から静的サイトを自動生成し、GitHub Pagesで公開する。 | 2026-12-16 | 2026-12-16 水力発電2次開発の期間表示を継続中に変更し、毎月再ビルドのスケジュールを追加 |
-| [local-llm-stack](repos/local-llm-stack/) 🔒 | mac-mini上でpodmanによりSearXNGとOpen WebUIを常駐させ、ローカルLLM(Ollama)のウェブ検索基盤とチャットUIを提供する。 | 2026-12-14 | 2026-12-14 start.sh に外付けディスクマウント待ちと失敗時通知を追加 |
 | [it-consult-profile](repos/it-consult-profile/) 🔒 | IT導入相談の自己紹介資料をWeb・文書・パワポで生成する。 | 2026-12-11 | 2026-12-11 パワポの PDF を追加 |
 | [local-llm-mcp](repos/local-llm-mcp/) 🔒 | ローカルLLMで要約・回答だけ返すMCPサーバー。守るフォルダの直接読み取りを止めるガード付き。 | 2026-12-08 | 2026-12-08 ガード: 守るフォルダーの中身を直接読むのを止めるフック |
 | [iptvrec](repos/iptvrec/) 🔒 | M3UリストからIPTVをブラウザで視聴・録画し、EPG連携でスケジュール管理するWebアプリ。 | 2026-12-07 | 2026-03-05 READMEに画像付き操作マニュアルを追加 |

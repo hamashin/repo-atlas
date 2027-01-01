@@ -4,7 +4,7 @@
 
 ## 概要
 
-mac-mini上でpodmanによりSearXNGとOpen WebUIを常駐させ、ローカルLLM(Ollama)のウェブ検索基盤とチャットUIを提供する。
+ローカル LLM (Ollama) を使うためのウェブ検索基盤 SearXNG とチャット UI Open WebUI を podman で構築・運用する。
 
 ## 画面イメージ
 
@@ -12,8 +12,8 @@ mac-mini上でpodmanによりSearXNGとOpen WebUIを常駐させ、ローカルL
 
 ## 更新情報
 
-- 最終更新日: 2026-12-14
-- 最後にマージされた改修: 2026-12-14 start.sh に外付けディスクマウント待ちと失敗時通知を追加
+- 最終更新日: 2027-01-01
+- 最後にマージされた改修: 2027-01-01 SearXNG と Open WebUI を Proxmox CT へ移行
 
 ---
 
